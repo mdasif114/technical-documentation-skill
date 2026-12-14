@@ -1,0 +1,24 @@
+name: Validate skill
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check documentation and tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/skill-check"
+          source "$RUNNER_TEMP/skill-check/bin/activate"
+          pip install PyYAML==6.0.2
+          python scripts/validate.py
+          python -m unittest discover -s scripts
+      - name: Render all example diagrams
+        run: |
+          npm install --prefix "$RUNNER_TEMP/diagrams" @mermaid-js/mermaid-cli@11.12.0
+          export PATH="$RUNNER_TEMP/diagrams/node_modules/.bin:$PATH"
+          "$RUNNER_TEMP/skill-check/bin/python" scripts/validate.py --render

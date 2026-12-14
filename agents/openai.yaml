@@ -1,4 +1,4 @@
 interface:
-  display_name: "Technical Content Architect"
-  short_description: "Write technical guides with C4 and Mermaid diagrams"
-  default_prompt: "Use $technical-content-architect to explain the system with a C4 container view and a request sequence."
+  display_name: "Technical Documentation Skill"
+  short_description: "Write and review technical docs with C4 and Mermaid"
+  default_prompt: "Use $technical-documentation-skill to trace a request through this project, draw its architecture and sequence, and identify any gaps in the evidence."

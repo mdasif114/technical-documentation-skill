@@ -1,63 +1,112 @@
 # Technical Documentation Skill
 
-**Technical Writing & Software Architecture Diagrams**
+Write or review technical documentation with **C4 architecture views, editable Mermaid diagrams and acceptance tests**. Follow a request from business rule to observable outcome. Show what the evidence supports and flag what still needs checking.
 
-Technical Content Architect guides a coding agent through a real request in your codebase. It turns what it finds into technical articles, system design reviews and editable Mermaid diagrams. It separates existing behaviour from proposed changes and flags missing evidence.
-
-## Try it in Codex
-
-From the root of the project where you want to use the skill, run these commands to install it for that project.
-
-```sh
-mkdir -p .agents/skills
-git clone https://github.com/mdasif114/technical-documentation-skill.git .agents/skills/technical-content-architect
-```
-
-For a manual installation, create `.agents/skills/technical-content-architect/` in your project and copy [SKILL.md](SKILL.md), [agents/](agents/) and [references/](references/) into it. If you already have the skill installed, update the existing copy instead of cloning over it.
-
-Open the project in Codex and try this prompt.
-
-> Use $technical-content-architect to explain how an export request moves through our system. Show a C4 container view and a sequence diagram. Identify what the client knows when it receives a response and what can still fail.
+[Skill instructions](SKILL.md) · [Diagram guide](references/views.md) · [Document formats](references/document-selection.md) · [MIT licence](LICENSE)
 
 ## Example · Does 202 mean the report is ready?
 
-In this example the API returns a job ID once the database commits the request. The worker may still be offline.
+In this fictional service, the portal receives a job ID after the database commits. The worker may still be offline.
 
 ```mermaid
 sequenceDiagram
-    participant C as Client
-    participant A as Export API
-    participant D as Job store
-    participant W as Worker
-    C->>A: Request report
-    A->>D: Save pending job
+    participant P as Portal
+    participant A as Jobs API
+    participant D as Jobs
+    participant W as Report worker
+    P->>A: Request export
+    A->>D: Insert pending job
     alt Commit succeeds
         D-->>A: Job ID
-        A-->>C: 202 Accepted with job ID
-        W->>D: Claim job
+        A-->>P: 202 Accepted with job ID and status URL
+        W->>D: Claim pending job
+        D-->>W: Job details
         W->>W: Generate report
-        W->>D: Record result
-    else Store unavailable
-        D-->>A: Write rejected
-        A-->>C: 503 Service Unavailable
+        W->>D: Record outcome
+    else Insert rejected
+        D-->>A: Store unavailable
+        A-->>P: 503 Service Unavailable
     end
 ```
 
-A client that times out after the commit cannot tell whether the job exists. Before recommending retries, check whether repeated requests reuse the same job ID.
+This is one possible schedule. The worker can claim the job before the portal receives the response. If the reply is lost, the portal may never receive the status URL. Check whether repeating the request recovers the original job before recommending a retry.
 
-## Choose a view
+## Try it in Codex
 
-| Reader's question | Suggested diagram |
+### Personal installation
+
+Run once from a terminal on macOS or Linux to make the skill available across projects.
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/mdasif114/technical-documentation-skill.git "$HOME/.agents/skills/technical-documentation-skill"
+```
+
+Open a new Codex session in a project. Try this prompt.
+
+> Use $technical-documentation-skill to trace one request through this project. Show a C4 container view and a sequence diagram. Cite the handlers that establish when the request becomes durable. Explain what happens if the reply is lost.
+
+To update an unmodified personal clone, run `git -C "$HOME/.agents/skills/technical-documentation-skill" pull --ff-only`.
+
+### Shared project installation
+
+Choose this option if the skill should travel with the project. From the project root, copy a snapshot without embedding another Git repository. The command stops if the destination already exists. Review the copied files before committing them with your project.
+
+```sh
+(
+  set -eu
+  dest=.agents/skills/technical-documentation-skill
+  mkdir -p .agents/skills
+  temp=$(mktemp -d)
+  trap 'rm -rf "$temp"' EXIT
+  git clone --depth 1 https://github.com/mdasif114/technical-documentation-skill.git "$temp/source"
+  mkdir "$dest"
+  cp -R "$temp/source/SKILL.md" "$temp/source/agents" "$temp/source/references" "$temp/source/assets" "$temp/source/LICENSE" "$dest/"
+)
+```
+
+For manual installation, copy [SKILL.md](SKILL.md), [agents](agents/), [references](references/), [assets](assets/) and [LICENSE](LICENSE) into the same named directory. For a shared update, review the differences and replace these files together. Keep local edits separately.
+
+**Upgrading from Version 1.** The previous invocation was `$technical-content-architect`. Install the new version in the matching `technical-documentation-skill` directory. Check for local edits before retiring the old directory. If Git tracks the old directory as a submodule, review that project's submodule configuration before changing it.
+
+## Explore the examples
+
+All five examples are fictional. They illustrate documentation and tests, with no claims of measured production results.
+
+| Question | Worked example | View |
+| --- | --- | --- |
+| Can an order be cancelled after packing starts? | [Microservices](examples/microservices.md) | C4 container and concurrent writes |
+| What if a refund succeeds but the reply is lost? | [Kafka events](examples/event-driven.md) | Sequence and reconciliation |
+| Can a support agent change an address? | [AI agents and MCP](examples/agentic-ai.md) | Tool permissions and approval |
+| Which invoices need a human decision? | [Business automation](examples/invoice-automation.md) | Workflow and acceptance tests |
+| Can a report service survive a zone outage? | [Cloud recovery](examples/cloud-recovery.md) | Deployment and capacity calculation |
+
+## Ask for a review
+
+> Use $technical-documentation-skill to review this design as a distinguished engineer, software architect, business analyst and technical writer. Prioritise findings by user impact. Show evidence, a correction and a test for each material finding.
+
+| Perspective | What to check |
 | --- | --- |
-| Who depends on this system? | C4 context |
-| Where does each responsibility live? | C4 container or component |
-| Which validation path runs? | Mermaid flowchart |
-| When is a change durable? | Sequence diagram |
-| Which transitions are allowed? | State diagram |
+| [Engineering](references/engineering-review.md) | Correctness, concurrency, retries, load and recovery |
+| [Architecture](references/software-architecture.md) | Ownership, boundaries, constraints and alternatives |
+| [Business analysis](references/business-analysis.md) | Outcomes, policy conflicts, roles and acceptance criteria |
+| [Technical writing](references/technical-writing.md) | Audience, sequence, terminology and practical next steps |
 
-See the [diagram guide](references/views.md) for a worked example and the [skill instructions](SKILL.md) for the writing process.
+For a shorter request, ask for a single figure or one paragraph. For a larger document, choose a [high level design](assets/templates/hld.md), [low level design](assets/templates/lld.md), [decision record](assets/templates/adr.md), [business requirements document](assets/templates/brd.md), [tutorial](assets/templates/tutorial.md) or [article](assets/templates/technical-article.md).
 
-Markdown is the default. HTML, PDF and slide exports depend on the tools available to your agent.
+The agent writes Markdown by default. HTML, PDF and slide exports require suitable tools in the host environment. See [visual design and export guidance](references/visual-design.md).
+
+## Check a contribution
+
+From a full repository clone, use Python 3.9 or later with PyYAML. These tools are for maintainers. Reading the skill requires no scripts.
+
+```sh
+python3 -m pip install PyYAML
+python3 scripts/validate.py
+python3 -m unittest discover -s scripts
+```
+
+For a rendering check install the Mermaid CLI and run `python3 scripts/validate.py --render`. This renders every Mermaid block to a temporary SVG. Check the actual figures for legibility as well. See the [review checklist](references/quality-review.md).
 
 ## Licence
 
