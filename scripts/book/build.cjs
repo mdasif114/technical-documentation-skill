@@ -172,6 +172,9 @@ async function edition(browser,doc,id) {
     await document.fonts.ready;
   },{layout:layout(doc,id,theme,type),id,theme,title:doc.title,diagrams:doc.diagrams,
     fontNames:type.names,label:type.label,licenses:type.licenses});
+  await page.setViewportSize({width:390,height:844});
+  const mobileOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+  if(mobileOverflow) throw Error('Horizontal page overflow at 390px. Check wide tables, titles and inline code.');
   await page.emulateMedia({media:'print'});
   await page.setViewportSize({width:635,height:960});
   await page.evaluate(async () => {
@@ -180,7 +183,13 @@ async function edition(browser,doc,id) {
     // A4 with 21 mm side margins leaves 168 x 254 mm of usable space.
     if(cover.getBoundingClientRect().height>956) cover.classList.add('compact');
     if(cover.getBoundingClientRect().height>956) throw Error('Cover exceeds A4. Shorten the title, subtitle or author line.');
-    for (const el of document.querySelectorAll('h1,h2,h3,p,th,td,pre,nav a,figcaption,.folio')) {
+    const left=el=>el.getBoundingClientRect().left;
+    for(const row of document.querySelectorAll('nav a')){
+      if(Math.abs(left(row)-left(document.querySelector('nav')))>1) throw Error('Contents margin drift');
+    }
+    const starts=[...document.querySelectorAll('nav a span')].map(left);
+    if(Math.max(...starts)-Math.min(...starts)>1) throw Error('Misaligned contents titles');
+    for (const el of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,th,td,pre,nav a,figcaption,.folio')) {
       if(el.scrollWidth>el.clientWidth+2) throw Error('Print overflow in '+el.tagName+': '+el.textContent.slice(0,55));
     }
   });

@@ -2,15 +2,15 @@
 html { font-synthesis:none; font-kerning:normal; background:var(--paper); color:var(--ink); print-color-adjust:exact; -webkit-print-color-adjust:exact }
 body { margin:auto; font:var(--size)/1.53 var(--reading); overflow-wrap:anywhere; counter-reset:figure }
 a { color:var(--accent); text-underline-offset:.18em }
-h1,h2,h3,h4,h5,h6 { font-family:var(--heading); font-weight:650; line-height:1.2; letter-spacing:-.018em; text-wrap:balance; break-after:avoid; margin:1.3em 0 .45em }
+h1,h2,h3,h4,h5,h6 { font-family:var(--heading); font-weight:600; line-height:1.2; letter-spacing:-.018em; text-wrap:balance; break-after:avoid; margin:1.3em 0 .45em }
 h1 { margin:0; font-size:26pt; text-wrap:balance }
 h2 { font-size:16pt }
 h3 { font-size:13pt }
-p { orphans:3; widows:3; margin:.78em 0 }
+p { text-wrap:pretty; orphans:3; widows:3; margin:.78em 0 }
 li { margin:.28em 0 }
 .cover,nav,article { break-before:page }
 .cover { break-before:auto; border-top:2pt solid var(--accent); padding-top:5mm }
-.eyebrow, figcaption, .folio { font: 650 9pt/1.4 var(--ui); text-transform:uppercase; letter-spacing:.105em; color:var(--accent) }
+.eyebrow, figcaption, .folio { font: 600 9pt/1.4 var(--ui); text-transform:uppercase; letter-spacing:.105em; color:var(--accent) }
 .folio { display:flex; justify-content:space-between; gap:1em; flex-wrap:wrap }
 .title { margin-top:23mm; font-size:38pt; font-weight:700; letter-spacing:-.035em; text-wrap:balance }
 .subtitle { color:var(--muted); font-size:14pt; line-height:1.42; margin:5mm 0 0; max-width:32em }
@@ -20,7 +20,7 @@ nav h1 { margin-bottom:13mm }
 nav a span { flex:1; min-width:0 }
 nav a::after { content:""; border-top:1.25pt solid; border-right:1.25pt solid; color:var(--accent); width:.4em; height:.4em; align-self:center; transform:rotate(45deg); margin-right:2pt }
 nav a { display:flex; padding:4mm 0; gap:6mm; align-items:baseline; color:inherit; font:1.2em/1.35 var(--heading); border-top:1px solid var(--muted); text-decoration:none; break-inside:avoid }
-nav b { color:var(--accent); font:500 10pt/1.4 var(--mono); min-width:3ch; font-variant-numeric:tabular-nums }
+nav b { color:var(--accent); font:400 10pt/1.4 var(--mono); min-width:3ch; font-variant-numeric:tabular-nums }
 article>header { border-top:1.5pt solid var(--accent); padding:4mm 0 3mm; break-inside:avoid; break-after:avoid }
 article header .eyebrow { margin-bottom:6mm }
 article>header + p { font-size:1.045em }
@@ -30,7 +30,7 @@ figcaption { font-size:9pt; font-weight:500; line-height:1.45; text-transform:no
 figcaption::before { content:"Figure " counter(figure) "   /   "; color:var(--accent) }
 summary { color:var(--accent); font:10pt var(--ui); cursor:pointer }
 blockquote { border-left:3pt solid var(--accent); margin:5mm 0; padding:3mm 5mm; background:var(--tone); break-inside:avoid }
-blockquote p { margin:0 }
+blockquote p { margin:0; text-wrap:pretty }
 code { font: .88em/1 var(--mono); font-variant-ligatures:none; letter-spacing:normal; background:var(--tone); padding:.08em .23em }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:4mm; background:var(--tone); font:9.5pt/1.55 var(--mono); tab-size:4 }
 pre code { font:inherit; font-variant-ligatures:none; padding:0 }
@@ -52,7 +52,7 @@ tr { break-inside:avoid }
 .enterprise th { background:var(--accent); color:var(--paper) }
 .blueprint .plate { background-image:linear-gradient(#c0e8ff19 1px,transparent 1px),linear-gradient(90deg,#c0e8ff19 1px,transparent 1px);background-size:6mm 6mm }
 .blueprint .title { font-size:31pt }
-.blueprint h1,.blueprint h2 { font-family:var(--heading); letter-spacing:-.035em }
+.blueprint h1,.blueprint h2 { font-family:var(--heading); letter-spacing:-.02em }
 .blueprint article>header { border-top-style:dashed }
 .academic .cover,.academic article>header { text-align:center; border-top:3px double var(--accent) }
 .academic .title { font-size:37pt; font-weight:normal }
@@ -82,7 +82,7 @@ tr { break-inside:avoid }
 
 /* Keep code, amounts and headings on the same baseline as adjacent text. */
 strong, b { font-weight:700 }
-nav b { font-weight:500 }
+nav b { font-weight:400 }
 th[align=right],td[align=right] { text-align:right }
 th[align=center],td[align=center] { text-align:center }
 h1 code,h2 code,h3 code { font-weight:inherit }

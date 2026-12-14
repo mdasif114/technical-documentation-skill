@@ -16,16 +16,19 @@ const cache = new Map();
 
 function faces(id) {
   if (cache.has(id)) return cache.get(id);
-  const pkg = '@fontsource-variable/'+id;
+  const pkg = '@fontsource/'+id;
   const dir = path.dirname(require.resolve(pkg+'/package.json'));
   const read = file=>fs.readFileSync(path.join(dir,file),'utf8');
   const license = read(fs.readdirSync(dir).find(f=>/^LICEN[CS]E(\.txt|\.md)?$/i.test(f)) || 'LICENSE');
-  const sources = ['normal','italic'].map(style=>{
-    const file = 'files/'+id+'-latin-wght-'+style+'.woff2';
+  // Static faces avoid outline-only Type 3 exports in Chromium.
+  const variants = [[400,'normal'],[700,'normal'],[400,'italic'],[700,'italic'],[600,'normal']];
+  if(id===label) variants.push([500,'normal']);
+  const sources = variants.map(([weight,style])=>{
+    const file = 'files/'+id+'-latin-'+weight+'-'+style+'.woff2';
     const bytes = fs.readFileSync(path.join(dir,file));
     if (bytes.toString('ascii',0,4)!=='wOF2') throw Error('Invalid font '+file);
     return '@font-face{font-family:'+alias(id)+';font-style:'+style+
-      ';font-weight:300 700;font-display:block;src:url(data:font/woff2;base64,'+
+      ';font-weight:'+weight+';font-display:block;src:url(data:font/woff2;base64,'+
       bytes.toString('base64')+') format("woff2")}';
   });
   const result={css:sources.join('\n'),license:pkg+' '+JSON.parse(read('package.json')).version+'\n'+license};
@@ -45,4 +48,4 @@ function typography(body, display) {
     label:alias(label)
   };
 }
-module.exports={typography,families};
+module.exports={typography,families,faces,alias};

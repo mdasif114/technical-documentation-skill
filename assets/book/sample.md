@@ -8,7 +8,7 @@ A customer cancels order 17. The shop requests a €42 refund. The connection cl
 
 The request could have been lost. The provider could also have paid the refund and lost the reply. Either way, the shop has no receipt.
 
-> **Support note.** “We are checking your refund. You do not need to submit another request.”
+> **Support note.** “We’re checking your refund. No further action is needed.”
 
 ### Follow the evidence
 
@@ -23,13 +23,13 @@ flowchart TD
 
 *The recovery decision depends on the provider record.*
 
-Before retrying, look up the original transaction. A second request could issue a second refund.
+Check the original payment before retrying. A second request could pay the customer twice, even if the shop recorded only one cancellation.
 
 ## One cancellation, one refund
 
 The store assigns an operation ID before sending the request. Repeating the operation uses the same ID. The provider must honour the key for the full retry window.
 
-### A record the worker can recover
+### What the database guarantees
 
 ```sql
 CREATE TABLE refunds (
@@ -41,7 +41,7 @@ CREATE TABLE refunds (
 
 The key prevents two local records for the same cancellation. It cannot stop a remote provider from paying twice. That requires an agreement about how repeated requests behave.
 
-### Test the point of uncertainty
+### Test the recovery process
 
 | Interruption | What the test must show |
 | --- | --- |
@@ -49,6 +49,6 @@ The key prevents two local records for the same cancellation. It cannot stop a r
 | A second worker starts | Both workers use the same operation ID. |
 | The receipt arrives late | One refund matches one local receipt. |
 
-> **Review question.** What should happen when the provider forgets the key before the shop stops retrying?
+> **Review question.** What if the provider stops recognising the key while the shop can still retry?
 
 Pause automated payment attempts and reconcile the provider ledger. A human reviewer needs the cancellation ID, amount and latest confirmed state.
