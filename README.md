@@ -14,16 +14,16 @@ Select a theme name to open the corresponding four page sample PDF.
 
 | Theme | Command value | Design |
 | --- | --- | --- |
-| [Coffee & Pen](samples/coffee-and-pen.pdf) | `coffee-and-pen` | Cream paper, serif prose and sketched flowcharts |
+| [Coffee & Pen](samples/coffee-and-pen.pdf) | `coffee-and-pen` | Cream paper, serif headings and sketched flowcharts |
 | [Midnight](samples/midnight.pdf) | `midnight` | Deep navy and turquoise for screen reading |
 | [Minimalist](samples/minimalist.pdf) | `minimalist` | White paper and quiet typography |
 | [Enterprise](samples/enterprise.pdf) | `enterprise` | Blue rules and structured business tables |
 | [Blueprint](samples/blueprint.pdf) | `blueprint` | Cyan diagrams and a drafting grid on the cover |
-| [Academic](samples/academic.pdf) | `academic` | Serif pages with centred headings and burgundy accents |
+| [Academic](samples/academic.pdf) | `academic` | Centred serif headings and burgundy accents |
 
 > Use $technical-documentation-skill to write a short book about reliable payments in Coffee & Pen. Include an annotated Mermaid diagram. Export PDF, HTML and the Markdown source.
 
-Try the [sample manuscript](assets/book/sample.md) from a full clone. The optional exporter uses Node 22.13 or later and installed Google Chrome.
+Try the [sample manuscript](assets/book/sample.md) from a full clone. The optional exporter uses Node 22.13 or later and Google Chrome. If you already have the exporter, repeat the installation command after updating your clone to get the new fonts.
 
 ```sh
 npm install --prefix scripts/book --ignore-scripts
@@ -31,6 +31,29 @@ node scripts/book/build.cjs assets/book/sample.md --theme coffee-and-pen --out b
 ```
 
 Replace `--theme coffee-and-pen` with `--all` to compare all six. Use a new output directory per manuscript. Read the [book guide](references/book-themes.md) for formatting, browser selection and limitations.
+
+### Choose the reading font
+
+**Inter** is the default for all six themes. Change the body typeface independently of the colour palette. Compare the same paragraph at each reading size in the [font comparison PDF](samples/reading-fonts.pdf).
+
+| Font | Option | Suggested use |
+| --- | --- | --- |
+| Inter | `--font inter` | Technical guides with tables and diagrams |
+| Source Sans 3 | `--font source-sans-3` | Tutorials and step by step instructions |
+| IBM Plex Sans | `--font ibm-plex-sans` | Engineering reports and system designs |
+| Source Serif 4 | `--font source-serif-4` | Long chapters and printed books |
+| Literata | `--font literata` | Essays and narrative explanations |
+
+```sh
+node scripts/book/build.cjs --list-fonts
+node scripts/book/build.cjs assets/book/sample.md --theme academic --font source-serif-4 --out print-edition
+```
+
+To choose a font in a prompt, ask for a theme and reading font together.
+
+> Write a PDF guide to message queues. Use Coffee & Pen with Literata for the body text.
+
+JetBrains Mono keeps code aligned. Inter handles tables, captions, running headers, page numbers and Mermaid labels. The HTML embeds local font data and licence notices. The PDF embeds the faces it uses. The supplied fonts cover Latin text. Review other scripts and uncommon symbols on the intended readers' devices.
 
 ## Example · Does 202 mean the report is ready?
 
@@ -135,6 +158,10 @@ python3 -m unittest discover -s scripts
 ```
 
 For a rendering check install the Mermaid CLI and run `python3 scripts/validate.py --render`. This renders every Mermaid block to a temporary SVG. Check the actual figures for legibility as well. See the [review checklist](references/quality-review.md).
+
+### Check typography
+
+Run `node scripts/book/specimen.cjs reading-fonts.pdf` to recreate the comparison sheet. GitHub Actions checks all 30 combinations of themes and reading fonts. A separate test builds a book with 12 chapters and checks margins, long identifiers and currency alignment.
 
 ## Licence
 

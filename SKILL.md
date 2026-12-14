@@ -18,7 +18,7 @@ Read only the relevant guidance. For a multidisciplinary review use the applicab
 * **Business analyst** · For actors, rules, scope and acceptance criteria read [business analysis](references/business-analysis.md).
 * **Technical writer** · For explanations, audience changes, tutorials and editing read [technical writing](references/technical-writing.md).
 * For agents, retrieval or tool execution add [AI architecture](references/ai-architecture.md). For sensitive data or privileged actions add [security and privacy](references/security-and-privacy.md).
-* For book writing, chapter planning, PDF or HTML editions, or a named theme, use [book themes and publishing](references/book-themes.md). Offer Coffee & Pen, Midnight, Minimalist, Enterprise, Blueprint and Academic when asked for options. Use the local builder for requested exports.
+* For book writing, chapter planning, PDF or HTML editions, or a named theme, use [book themes and publishing](references/book-themes.md). Offer Coffee & Pen, Midnight, Minimalist, Enterprise, Blueprint and Academic when asked for options. Use Inter by default for book text, respect the requested reading font and check typography after layout. Use the local builder for requested exports.
 * For a full document or an ambiguous format, choose a structure from [document selection](references/document-selection.md). For visual requests read [diagram standards](references/views.md) and, for styled figures or exports, [visual design](references/visual-design.md).
 
 ## Establish what is known
