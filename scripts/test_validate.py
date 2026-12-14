@@ -33,6 +33,21 @@ A->>B: Ping
         with self.assertRaisesRegex(ValueError, "invalid local link"):
             self.parse("[missing](missing.md)")
 
+    def test_links_inside_code_spans_are_examples(self):
+        self.assertEqual(self.parse("Try `[text](draft.md)` and ``![image](photo.png)``."), [])
+        with self.assertRaisesRegex(ValueError, "invalid local link"):
+            self.parse("`[example](draft.md)` followed by [missing](broken.md)")
+
+    def test_optional_titles_and_bracketed_targets(self):
+        self.assertEqual(self.parse('[file](example.md "Title") [also](<example.md>)'), [])
+        with self.assertRaisesRegex(ValueError, "invalid local link"):
+            self.parse("[outside](%2e%2e/example.md)")
+
+    def test_handles_fence_metadata_and_case(self):
+        self.assertEqual(self.parse('~~~Mermaid title="Sample"\nflowchart TD\nA-->B\n~~~~'),
+                         [(1, 'flowchart TD\nA-->B')])
+        self.assertEqual(self.parse('```text title="Notes"\n[text](draft.md)\n```'), [])
+
     def test_unclosed_fence(self):
         with self.assertRaisesRegex(ValueError, "unclosed"):
             self.parse("~~~mermaid\nflowchart TD")

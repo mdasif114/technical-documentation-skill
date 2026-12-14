@@ -2,7 +2,7 @@
 
 Write or review technical documentation with **C4 architecture views, editable Mermaid diagrams and acceptance tests**. Follow a request from business rule to observable outcome. Show what the evidence supports and flag what still needs checking.
 
-[Skill instructions](SKILL.md) · [Diagram guide](references/views.md) · [Document formats](references/document-selection.md) · [MIT licence](LICENSE)
+[Install in Codex](#try-it-in-codex) · [Skill instructions](SKILL.md) · [Diagram guide](references/views.md) · [Document formats](references/document-selection.md) · [MIT licence](LICENSE)
 
 ## Six book themes
 
@@ -97,7 +97,7 @@ Open a new Codex session in a project. Try this prompt.
 
 > Use $technical-documentation-skill to trace one request through this project. Show a C4 container view and a sequence diagram. Cite the handlers that establish when the request becomes durable. Explain what happens if the reply is lost.
 
-To update an unmodified personal clone, run `git -C "$HOME/.agents/skills/technical-documentation-skill" pull --ff-only`.
+To update an unmodified personal clone, run `git -C "$HOME/.agents/skills/technical-documentation-skill" pull --ff-only`. If Git reports a conflict with an untracked `scripts/book/package-lock.json` from an earlier installation, move that file outside the clone before retrying. For book exports, run `npm ci --prefix scripts/book --ignore-scripts` from the updated skill directory.
 
 ### Shared project installation
 
@@ -157,11 +157,13 @@ python3 scripts/validate.py
 python3 -m unittest discover -s scripts
 ```
 
-For a rendering check install the Mermaid CLI and run `python3 scripts/validate.py --render`. This renders every Mermaid block to a temporary SVG. Check the actual figures for legibility as well. See the [review checklist](references/quality-review.md).
+For a rendering check, install the Mermaid CLI and run `python3 scripts/validate.py --render`. This renders every Mermaid block to a temporary SVG. Check the actual figures for legibility as well. See the [review checklist](references/quality-review.md).
 
 ### Check typography
 
 After installing the exporter, run `node --test scripts/book/*.test.cjs` to check manuscript handling. Set `BOOK_CHROME` to the Chrome executable to include the offline browser test. Run `node scripts/book/specimen.cjs reading-fonts.pdf` to recreate the comparison sheet. GitHub Actions checks all 30 combinations of themes and reading fonts. A separate test builds a book with 12 chapters and checks margins, long identifiers and currency alignment.
+
+When the sample manuscript or its layout changes, rebuild the six editions with `node scripts/book/build.cjs assets/book/sample.md --all --author "Mohammed Asif"`. Review the PDFs in `book-output/` before copying them into `samples/`. The automated check compares the text on each page with the published sample. Check figure placement and contrast visually.
 
 ## Licence
 

@@ -11,8 +11,12 @@ import yaml
 
 NAME = "technical-documentation-skill"
 ROOT = Path(__file__).resolve().parents[1]
-FENCE = re.compile(r"^\s*(`{3,}|~{3,})\s*([^\s]*)\s*$")
-LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)")
+LINK = re.compile(
+    r"""\[[^\]]*\]\(\s*(<[^>]+>|(?:[^\s()]|\([^()]*\))+)"""
+    r"""(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)"""
+)
 
 
 def require(ok, message):
@@ -25,7 +29,7 @@ def parse_document(root, file):
     fence = None
     for line_no, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
         if fence:
-            if re.fullmatch(re.escape(fence[0]) + "{%d,}" % len(fence), line.strip()):
+            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + "{%d,}" % len(fence), line.rstrip()):
                 if language == "mermaid":
                     diagram = "\n".join(body).strip()
                     require(diagram, f"{file}:{start} empty Mermaid block")
@@ -35,11 +39,14 @@ def parse_document(root, file):
                 body.append(line)
             continue
         match = FENCE.match(line)
-        if match:
-            fence, language = match.groups()
+        if match and not (match[1].startswith("`") and "`" in match[2]):
+            fence = match[1]
+            info = match[2].split()
+            language = info[0].lower() if info else ""
             start, body = line_no, []
             continue
-        for href in LINK.findall(line):
+        for href in LINK.findall(CODE_SPAN.sub("", line)):
+            href = href.removeprefix("<").removesuffix(">")
             url = urlsplit(href)
             if url.scheme or not url.path:
                 continue
