@@ -1,0 +1,26 @@
+{
+  "coffee-and-pen": {
+    "label":"Coffee & Pen", "paper":"#fff8e9", "ink":"#35241d", "accent":"#8c4423", "tone":"#f4e6d0", "muted":"#705748",
+    "heading":"Georgia, 'Liberation Serif', serif", "reading":"Georgia, 'Liberation Serif', serif", "look":"handDrawn", "size":"12.4pt"
+  },
+  "midnight": {
+    "label":"Midnight", "paper":"#10172b", "ink":"#f3f5ff", "accent":"#73e3df", "tone":"#202c47", "muted":"#b9c9e6",
+    "heading":"Arial, sans-serif", "reading":"Arial, sans-serif", "look":"classic", "size":"11pt"
+  },
+  "minimalist": {
+    "label":"Minimalist", "paper":"#ffffff", "ink":"#1d2022", "accent":"#343a3d", "tone":"#f1f3f3", "muted":"#545b5e",
+    "heading":"Arial, sans-serif", "reading":"Arial, sans-serif", "look":"classic", "size":"11pt"
+  },
+  "enterprise": {
+    "label":"Enterprise", "paper":"#ffffff", "ink":"#132a45", "accent":"#155ba5", "tone":"#e9f2fc", "muted":"#425d75",
+    "heading":"Arial, sans-serif", "reading":"Arial, sans-serif", "look":"classic", "size":"11pt"
+  },
+  "blueprint": {
+    "label":"Blueprint", "paper":"#103764", "ink":"#f0f9ff", "accent":"#99e7ff", "tone":"#1a4a7b", "muted":"#c5e0f9",
+    "heading":"'Courier New', 'Liberation Mono', monospace", "reading":"Arial, sans-serif", "look":"classic", "size":"11pt"
+  },
+  "academic": {
+    "label":"Academic", "paper":"#fffefa", "ink":"#211f20", "accent":"#77233b", "tone":"#f5ecec", "muted":"#62555b",
+    "heading":"Georgia, 'Liberation Serif', serif", "reading":"'Times New Roman', 'Liberation Serif', serif", "look":"classic", "size":"12pt"
+  }
+}

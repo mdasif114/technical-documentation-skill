@@ -1,6 +1,6 @@
 ---
 name: technical-documentation-skill
-description: Write or review software documentation, engineering articles, architecture decisions, business requirements and system designs from code or a brief. Create editable Mermaid workflows, C4 views and sequence diagrams. Use for technical explanations and documentation reviews, including ambiguous requirements and conflicting implementation evidence.
+description: Write or review themed PDF and HTML books, software documentation, engineering articles, architecture decisions, business requirements and system designs from code or a brief. Create editable Mermaid workflows, C4 views and sequence diagrams. Use for technical explanations and documentation reviews, including ambiguous requirements and conflicting implementation evidence.
 ---
 
 # Technical Documentation Skill
@@ -18,6 +18,7 @@ Read only the relevant guidance. For a multidisciplinary review use the applicab
 * **Business analyst** · For actors, rules, scope and acceptance criteria read [business analysis](references/business-analysis.md).
 * **Technical writer** · For explanations, audience changes, tutorials and editing read [technical writing](references/technical-writing.md).
 * For agents, retrieval or tool execution add [AI architecture](references/ai-architecture.md). For sensitive data or privileged actions add [security and privacy](references/security-and-privacy.md).
+* For book writing, chapter planning, PDF or HTML editions, or a named theme, use [book themes and publishing](references/book-themes.md). Offer Coffee & Pen, Midnight, Minimalist, Enterprise, Blueprint and Academic when asked for options. Use the local builder for requested exports.
 * For a full document or an ambiguous format, choose a structure from [document selection](references/document-selection.md). For visual requests read [diagram standards](references/views.md) and, for styled figures or exports, [visual design](references/visual-design.md).
 
 ## Establish what is known

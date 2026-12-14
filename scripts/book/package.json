@@ -1,0 +1,13 @@
+{
+  "name": "technical-documentation-book",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "marked": "15.0.12",
+    "playwright-core": "1.55.1",
+    "mermaid": "11.12.0",
+    "highlight.js": "11.11.1",
+    "dompurify": "3.2.7"
+  }
+}

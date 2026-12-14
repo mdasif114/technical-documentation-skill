@@ -63,7 +63,7 @@ def validate(root, draw=False):
     for path in ["SKILL.md", "README.md", "LICENSE", "agents/openai.yaml",
                  "references/views.md", "references/quality-review.md"]:
         require((root / path).is_file(), f"Missing {path}")
-    for path in ("examples", "references", "assets/templates"):
+    for path in ("examples", "references", "assets/templates", "assets/book"):
         require(any((root / path).glob("*.md")), f"No Markdown in {path}")
     skill = (root / "SKILL.md").read_text(encoding="utf-8")
     front = re.match(r"\A---\n(.+?)\n---\n", skill, re.S)
@@ -77,7 +77,7 @@ def validate(root, draw=False):
     for value in [ui["default_prompt"], (root / "README.md").read_text(encoding="utf-8")]:
         require("$" + NAME in value, "Invocation mismatch")
     docs = [root / "README.md", root / "SKILL.md"]
-    for folder in ("examples", "references", "assets/templates"):
+    for folder in ("examples", "references", "assets/templates", "assets/book"):
         docs.extend(sorted((root / folder).rglob("*.md")))
     count = 0
     for doc in docs:

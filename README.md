@@ -4,6 +4,30 @@ Write or review technical documentation with **C4 architecture views, editable M
 
 [Skill instructions](SKILL.md) · [Diagram guide](references/views.md) · [Document formats](references/document-selection.md) · [MIT licence](LICENSE)
 
+## Six book themes
+
+Build a PDF and a standalone HTML book from the same Markdown manuscript. Each edition includes a cover, linked contents, chapter breaks, running titles, page numbers, highlighted code and numbered Mermaid figures.
+
+| Theme | Command value | Design |
+| --- | --- | --- |
+| Coffee & Pen | `coffee-and-pen` | Cream paper, serif prose and sketched flowcharts |
+| Midnight | `midnight` | Deep navy and turquoise for screen reading |
+| Minimalist | `minimalist` | White paper and quiet typography |
+| Enterprise | `enterprise` | Blue rules and structured business tables |
+| Blueprint | `blueprint` | Cyan diagrams and a drafting grid on the cover |
+| Academic | `academic` | Serif pages with centred headings and burgundy accents |
+
+> Use $technical-documentation-skill to write a short book about reliable payments in Coffee & Pen. Include an annotated Mermaid diagram. Export PDF, HTML and the Markdown source.
+
+Try the [sample manuscript](assets/book/sample.md) from a full clone. The optional exporter uses Node 22.13 or later and installed Google Chrome.
+
+```sh
+npm install --prefix scripts/book --ignore-scripts
+node scripts/book/build.cjs assets/book/sample.md --theme coffee-and-pen --out book-output
+```
+
+Replace `--theme coffee-and-pen` with `--all` to compare all six. Use a new output directory per manuscript. Read the [book guide](references/book-themes.md) for formatting, browser selection and limitations.
+
 ## Example · Does 202 mean the report is ready?
 
 In this fictional service, the portal receives a job ID after the database commits. The worker may still be offline.
@@ -61,11 +85,11 @@ Choose this option if the skill should travel with the project. From the project
   trap 'rm -rf "$temp"' EXIT
   git clone --depth 1 https://github.com/mdasif114/technical-documentation-skill.git "$temp/source"
   mkdir "$dest"
-  cp -R "$temp/source/SKILL.md" "$temp/source/agents" "$temp/source/references" "$temp/source/assets" "$temp/source/LICENSE" "$dest/"
+  cp -R "$temp/source/SKILL.md" "$temp/source/agents" "$temp/source/references" "$temp/source/assets" "$temp/source/scripts" "$temp/source/LICENSE" "$dest/"
 )
 ```
 
-For manual installation, copy [SKILL.md](SKILL.md), [agents](agents/), [references](references/), [assets](assets/) and [LICENSE](LICENSE) into the same named directory. For a shared update, review the differences and replace these files together. Keep local edits separately.
+For manual installation, copy [SKILL.md](SKILL.md), [agents](agents/), [references](references/), [assets](assets/), [scripts](scripts/) and [LICENSE](LICENSE) into the same named directory. For a shared update, review the differences and replace these files together. Keep local edits separately.
 
 **Upgrading from Version 1.** The previous invocation was `$technical-content-architect`. Install the new version in the matching `technical-documentation-skill` directory. Check for local edits before retiring the old directory. If Git tracks the old directory as a submodule, review that project's submodule configuration before changing it.
 
@@ -94,7 +118,7 @@ All five examples are fictional. They illustrate documentation and tests, with n
 
 For a shorter request, ask for a single figure or one paragraph. For a larger document, choose a [high level design](assets/templates/hld.md), [low level design](assets/templates/lld.md), [decision record](assets/templates/adr.md), [business requirements document](assets/templates/brd.md), [tutorial](assets/templates/tutorial.md) or [article](assets/templates/technical-article.md).
 
-The agent writes Markdown by default. HTML, PDF and slide exports require suitable tools in the host environment. See [visual design and export guidance](references/visual-design.md).
+The agent writes Markdown by default. Book exports use the optional local renderer. Slide exports require suitable tools in the host environment. See [visual design and export guidance](references/visual-design.md).
 
 ## Check a contribution
 

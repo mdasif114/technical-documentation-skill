@@ -24,3 +24,28 @@ jobs:
           PUPPETEER_SKIP_DOWNLOAD=true npm install --prefix "$RUNNER_TEMP/diagrams" @mermaid-js/mermaid-cli@11.12.0
           export PATH="$RUNNER_TEMP/diagrams/node_modules/.bin:$PATH"
           "$RUNNER_TEMP/skill-check/bin/python" scripts/validate.py --render
+  books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build six themed editions
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          npm install --prefix scripts/book --ignore-scripts --no-audit --no-fund
+          export BOOK_CHROME="$(command -v google-chrome)"
+          node scripts/book/build.cjs assets/book/sample.md --all --author "Mohammed Asif"
+          python3 scripts/book/check.py book-output
+      - name: Save review copies
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: themed-books
+          path: book-output/
+          retention-days: 14
+          if-no-files-found: warn
