@@ -23,14 +23,14 @@ Select a theme name to open the corresponding four page sample PDF.
 
 > Use $technical-documentation-skill to write a short book about reliable payments in Coffee & Pen. Include an annotated Mermaid diagram. Export PDF, HTML and the Markdown source.
 
-Try the [sample manuscript](assets/book/sample.md) from a full clone. The optional exporter uses Node 22.13 or later and Google Chrome. If you already have the exporter, repeat the installation command after updating your clone to get the new fonts.
+Try the [sample manuscript](assets/book/sample.md) from a full clone. The optional exporter uses Node 22.13 or later and Google Chrome. Run the commands from the skill directory. Repeat the installation after updating a clone so the dependencies match the lockfile.
 
 ```sh
-npm install --prefix scripts/book --ignore-scripts
+npm ci --prefix scripts/book --ignore-scripts
 node scripts/book/build.cjs assets/book/sample.md --theme coffee-and-pen --out book-output
 ```
 
-Replace `--theme coffee-and-pen` with `--all` to compare all six. Use a new output directory per manuscript. Read the [book guide](references/book-themes.md) for formatting, browser selection and limitations.
+Replace `--theme coffee-and-pen` with `--all` to compare all six. Use a new output directory per manuscript. A successful build replaces files with the same theme name. Read the [book guide](references/book-themes.md) for formatting, browser selection and limitations.
 
 ### Choose the reading font
 
@@ -46,7 +46,7 @@ Replace `--theme coffee-and-pen` with `--all` to compare all six. Use a new outp
 
 ```sh
 node scripts/book/build.cjs --list-fonts
-node scripts/book/build.cjs assets/book/sample.md --theme academic --font source-serif-4 --out print-edition
+node scripts/book/build.cjs assets/book/sample.md --theme academic --font source-serif-4 --out book-output/print-edition
 ```
 
 To choose a font in a prompt, ask for a theme and reading font together.
@@ -161,7 +161,7 @@ For a rendering check install the Mermaid CLI and run `python3 scripts/validate.
 
 ### Check typography
 
-Run `node scripts/book/specimen.cjs reading-fonts.pdf` to recreate the comparison sheet. GitHub Actions checks all 30 combinations of themes and reading fonts. A separate test builds a book with 12 chapters and checks margins, long identifiers and currency alignment.
+After installing the exporter, run `node --test scripts/book/*.test.cjs` to check manuscript handling. Set `BOOK_CHROME` to the Chrome executable to include the offline browser test. Run `node scripts/book/specimen.cjs reading-fonts.pdf` to recreate the comparison sheet. GitHub Actions checks all 30 combinations of themes and reading fonts. A separate test builds a book with 12 chapters and checks margins, long identifiers and currency alignment.
 
 ## Licence
 

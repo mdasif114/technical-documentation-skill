@@ -42,12 +42,11 @@ jobs:
       - name: Build six themed editions
         run: |
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-          npm install --prefix scripts/book --ignore-scripts --no-audit --no-fund
+          npm ci --prefix scripts/book --ignore-scripts --no-audit --no-fund
           npm ls --prefix scripts/book --depth=0
-          mkdir -p book-output
-          cp scripts/book/package-lock.json book-output/
           npm audit --prefix scripts/book --audit-level=high
           export BOOK_CHROME="$(command -v google-chrome)"
+          node --test scripts/book/*.test.cjs
           node scripts/book/build.cjs assets/book/sample.md --all --author "Mohammed Asif"
           python3 scripts/book/check.py book-output
           node scripts/book/specimen.cjs book-output/reading-fonts.pdf

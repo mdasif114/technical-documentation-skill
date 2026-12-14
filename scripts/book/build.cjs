@@ -8,7 +8,7 @@ const {typography, families} = require('./fonts.cjs');
 const themes = JSON.parse(read(path.join(assets, 'themes.json')));
 const {values:args, positionals} = parseArgs({allowPositionals:true, options:{
   font:{type:'string',default:'inter'}, 'list-fonts':{type:'boolean'},
-  theme:{type:'string',default:'minimalist'}, out:{type:'string',default:'book-output'},
+  theme:{type:'string'}, out:{type:'string',default:'book-output'},
   author:{type:'string',default:''}, series:{type:'string',default:''}, all:{type:'boolean'}, list:{type:'boolean'}
 }});
 if (args['list-fonts']) {
@@ -20,54 +20,25 @@ if (!Object.hasOwn(families,args.font)) {
   process.exit(2);
 }
 if (args.list) { console.log(Object.keys(themes).join('\n')); process.exit(0); }
+if (args.all && args.theme!==undefined) {
+  console.error('Choose either --all or --theme ID.');
+  process.exit(2);
+}
+args.theme ??= 'minimalist';
 if (positionals.length !== 1 || !Object.hasOwn(themes,args.theme)) {
   console.error('Usage: node build.cjs manuscript.md [--theme ID | --all] [--font ID] [--author NAME] [--out DIR]');
   process.exit(2);
 }
 const {chromium} = require('playwright-core');
-const {marked} = require('marked');
-const hljs = require('highlight.js');
-const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-  .replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const {manuscript,escape} = require('./manuscript.cjs');
 const number = n => String(n).padStart(2,'0');
-const escCSS = s => s.replace(/[^\p{L}\p{N} .,!?&]/gu,' ').slice(0,55);
-
-function manuscript(source) {
-  const tokens = marked.lexer(source.replace(/^\uFEFF/,''));
-  const diagrams = [];
-  const renderer = new marked.Renderer();
-  renderer.html = ({text}) => escape(text);
-  renderer.image = ({text}) => escape(text);
-  renderer.code = ({lang='',text}) => {
-    const language = lang.trim().split(/\s/)[0].toLowerCase();
-    if (language === 'mermaid') {
-      if (/^\s*---|%%\s*\{/m.test(text)) throw Error('Remove embedded Mermaid configuration. Set the theme via --theme.');
-      return '<figure data-index="'+(diagrams.push(text)-1)+'"></figure>';
-    }
-    const value = hljs.getLanguage(language) ? hljs.highlight(text,{language}).value : escape(text);
-    return '<pre><code>'+value+'</code></pre>';
-  };
-  const doc = {title:'',intro:[],chapters:[],diagrams};
-  let section = doc.intro;
-  for (const token of tokens) {
-    if (token.type === 'heading' && token.depth===1) {
-      if (doc.title || doc.chapters.length) throw Error('Use exactly one # book title, before all chapters.');
-      doc.title = token.text;
-    } else if (token.type === 'heading' && token.depth===2) {
-      section = [];
-      doc.chapters.push({title:token.text,tokens:section});
-    } else section.push(token);
-  }
-  if (!doc.title || !doc.chapters.length) throw Error('Expected # book title and at least one ## chapter.');
-  const parse = parts => marked.parser(parts, {renderer, gfm:true});
-  doc.intro = parse(doc.intro);
-  for (const chapter of doc.chapters) {
-    if (!chapter.tokens.some(t=>t.type!=='space')) throw Error('Empty chapter: '+chapter.title);
-    for(const t of chapter.tokens) if(t.type==='heading') t.depth--;
-    chapter.html = parse(chapter.tokens);
-  }
-  return doc;
-}
+// Keep technical punctuation in running titles, including C++, C# and API paths.
+const runningTitle = s => {
+  const clean = s.replace(/\s+/gu,' ').trim();
+  const chars = Array.from(clean);
+  return (chars.length > 55 ? chars.slice(0,54).join('').trimEnd()+'…' : clean)
+    .replace(/["\\<>]/gu, c=>'\\'+c.codePointAt(0).toString(16)+' ');
+};
 
 // Repeated contours evoke pages. The cover remains vector artwork in the PDF.
 function plate(id) {
@@ -86,7 +57,7 @@ function layout(doc, id, theme, type) {
     .map(([k,v])=>'--'+k+':'+v).join(';');
   const css = type.css+'\n:root{'+vars+'}\n'+read(path.join(assets,'book.css'))+
     '@page {size:A4; margin:21mm 21mm 22mm; background:'+theme.paper+';'+
-    '@top-left{content:"'+escCSS(doc.title)+'";color:'+theme.muted+';font:9pt '+type.label+'}'+
+    '@top-left{content:"'+runningTitle(doc.title)+'";color:'+theme.muted+';font:9pt '+type.label+'}'+
     '@bottom-right{content:counter(page);color:'+theme.accent+';font:600 10pt '+type.label+'}}'+
     '@page:first{@top-left{content:none}@bottom-right{content:none}}';
   const toc = doc.chapters.map((c,i)=>'<a href="#chapter-'+(i+1)+'"><b>'+number(i+1)+'</b><span>'+escape(c.title)+'</span></a>').join('');
@@ -99,7 +70,7 @@ function layout(doc, id, theme, type) {
     plate(id)+author+'</section><nav><h1>Contents</h1>'+toc+'</nav>'};
 }
 
-async function edition(browser,doc,id) {
+async function edition(browser,doc,id,folder) {
   const theme=themes[id];
   const type=typography(args.font,theme.display);
   const page=await browser.newPage({viewport:{width:980,height:1200}});
@@ -169,6 +140,11 @@ async function edition(browser,doc,id) {
       figure.append(caption,details);
     }
     document.querySelectorAll('script').forEach(el=>el.remove());
+    // Retain these restrictions when the saved book is reopened outside Playwright.
+    const policy=document.createElement('meta');
+    policy.httpEquiv='Content-Security-Policy';
+    policy.content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'";
+    document.head.prepend(policy);
     await document.fonts.ready;
   },{layout:layout(doc,id,theme,type),id,theme,title:doc.title,diagrams:doc.diagrams,
     fontNames:type.names,label:type.label,licenses:type.licenses});
@@ -193,18 +169,36 @@ async function edition(browser,doc,id) {
       if(el.scrollWidth>el.clientWidth+2) throw Error('Print overflow in '+el.tagName+': '+el.textContent.slice(0,55));
     }
   });
-  const base=path.join(args.out,id);
+  const base=path.join(folder,id);
   fs.writeFileSync(base+'.html',await page.content());
   await page.pdf({path:base+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,outline:true,tagged:true});
   await page.close();
-  console.log('Built '+base+' (.html and .pdf)');
 }
+
 async function run(){
-  const doc=manuscript(read(positionals[0]));
+  const input=positionals[0];
+  const doc=manuscript(read(input));
+  const ids=args.all ? Object.keys(themes) : [args.theme];
+  const outputs=ids.flatMap(id=>[id+'.html',id+'.pdf']);
   fs.mkdirSync(args.out,{recursive:true});
-  const launch = process.env.BOOK_CHROME ? {executablePath:process.env.BOOK_CHROME} : {channel:'chrome'};
-  const browser=await chromium.launch({...launch,chromiumSandbox:true,headless:true});
-  try { for(const id of args.all?Object.keys(themes):[args.theme]) await edition(browser,doc,id); }
-  finally {await browser.close();}
+  for(const name of outputs){
+    const target=path.join(args.out,name);
+    if(!fs.existsSync(target)) continue;
+    if(!fs.lstatSync(target).isFile() || fs.realpathSync(input)===fs.realpathSync(target)){
+      throw Error('Cannot replace '+target+'. Choose another directory with --out.');
+    }
+  }
+
+  // Render the entire request before replacing any existing edition.
+  const staging=fs.mkdtempSync(path.join(args.out,'.render-'));
+  try {
+    const launch=process.env.BOOK_CHROME ? {executablePath:process.env.BOOK_CHROME} : {channel:'chrome'};
+    const browser=await chromium.launch({...launch,chromiumSandbox:true,headless:true});
+    try {
+      for(const id of ids) await edition(browser,doc,id,staging);
+    } finally {await browser.close();}
+    for(const name of outputs) fs.renameSync(path.join(staging,name),path.join(args.out,name));
+    for(const id of ids) console.log('Built '+path.join(args.out,id)+' (.html and .pdf)');
+  } finally {fs.rmSync(staging,{recursive:true,force:true});}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
