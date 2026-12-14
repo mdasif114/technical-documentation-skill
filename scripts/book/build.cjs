@@ -4,14 +4,24 @@ const path = require('node:path');
 const {parseArgs} = require('node:util');
 const assets = path.resolve(__dirname, '../../assets/book');
 const read = file => fs.readFileSync(file, 'utf8');
+const {typography, families} = require('./fonts.cjs');
 const themes = JSON.parse(read(path.join(assets, 'themes.json')));
 const {values:args, positionals} = parseArgs({allowPositionals:true, options:{
+  font:{type:'string',default:'inter'}, 'list-fonts':{type:'boolean'},
   theme:{type:'string',default:'minimalist'}, out:{type:'string',default:'book-output'},
   author:{type:'string',default:''}, series:{type:'string',default:''}, all:{type:'boolean'}, list:{type:'boolean'}
 }});
+if (args['list-fonts']) {
+  for(const [id,f] of Object.entries(families)) console.log(id+'  '+f.name+(id==='inter'?' (default)':''));
+  process.exit(0);
+}
+if (!Object.hasOwn(families,args.font)) {
+  console.error('Unknown reading font. Choose one of: '+Object.keys(families).join(', '));
+  process.exit(2);
+}
 if (args.list) { console.log(Object.keys(themes).join('\n')); process.exit(0); }
 if (positionals.length !== 1 || !Object.hasOwn(themes,args.theme)) {
-  console.error('Usage: node build.cjs manuscript.md [--theme ID | --all] [--author NAME] [--out DIR]');
+  console.error('Usage: node build.cjs manuscript.md [--theme ID | --all] [--font ID] [--author NAME] [--out DIR]');
   process.exit(2);
 }
 const {chromium} = require('playwright-core');
@@ -71,15 +81,15 @@ function plate(id) {
   return '<svg class="plate" viewBox="0 0 600 270" aria-hidden="true" fill="none" stroke="currentColor">'+lines+'</svg>';
 }
 
-function layout(doc, id, theme) {
-  const vars = Object.entries(theme).filter(([k])=>!['label','look'].includes(k))
+function layout(doc, id, theme, type) {
+  const vars = Object.entries({...theme,...type.vars}).filter(([k])=>!['label','look','display'].includes(k))
     .map(([k,v])=>'--'+k+':'+v).join(';');
-  const css = ':root{'+vars+'}\n'+read(path.join(assets,'book.css'))+
+  const css = type.css+'\n:root{'+vars+'}\n'+read(path.join(assets,'book.css'))+
     '@page {size:A4; margin:21mm 21mm 22mm; background:'+theme.paper+';'+
-    '@top-left{content:"'+escCSS(doc.title)+'";color:'+theme.muted+';font:9pt Arial}'+
-    '@bottom-right{content:counter(page);color:'+theme.accent+';font:bold 10pt Arial}}'+
+    '@top-left{content:"'+escCSS(doc.title)+'";color:'+theme.muted+';font:9pt '+type.label+'}'+
+    '@bottom-right{content:counter(page);color:'+theme.accent+';font:600 10pt '+type.label+'}}'+
     '@page:first{@top-left{content:none}@bottom-right{content:none}}';
-  const toc = doc.chapters.map((c,i)=>'<a href="#chapter-'+(i+1)+'"><b>'+number(i+1)+'</b><span>'+escape(c.title)+'</span><i>↗</i></a>').join('');
+  const toc = doc.chapters.map((c,i)=>'<a href="#chapter-'+(i+1)+'"><b>'+number(i+1)+'</b><span>'+escape(c.title)+'</span></a>').join('');
   const chapters = doc.chapters.map((c,i)=>'<article id="chapter-'+(i+1)+'"><header><div class="eyebrow">Chapter '+
     number(i+1)+'</div><h1>'+escape(c.title)+'</h1></header>'+c.html+'</article>').join('');
   const author = args.author ? '<div class="author">'+escape(args.author)+'</div>' : '';
@@ -91,13 +101,18 @@ function layout(doc, id, theme) {
 
 async function edition(browser,doc,id) {
   const theme=themes[id];
+  const type=typography(args.font,theme.display);
   const page=await browser.newPage({viewport:{width:980,height:1200}});
   await page.route('**/*', route=>route.abort());
   await page.setContent('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>');
   await page.addScriptTag({path:path.join(path.dirname(require.resolve('dompurify')),'purify.min.js')});
   await page.addScriptTag({path:path.join(path.dirname(require.resolve('mermaid')),'mermaid.min.js')});
-  await page.evaluate(async ({layout,theme,id,title,diagrams})=>{
+  await page.evaluate(async ({layout,theme,id,title,diagrams,fontNames,label,licenses})=>{
     document.title=title;
+    const notices=document.createElement('template');
+    notices.id='font-licenses';
+    notices.content.append(document.createTextNode(licenses));
+    document.head.append(notices);
     const style=document.createElement('style');
     style.textContent=layout.css;
     document.head.append(style);
@@ -108,15 +123,24 @@ async function edition(browser,doc,id) {
     for (const a of document.querySelectorAll('a')) {
       if(!/^(https?:\/\/|#|mailto:)/i.test(a.getAttribute('href')||'')) a.removeAttribute('href');
     }
+    // SVG layout uses measured text widths. Load every face before measuring.
+    await Promise.all([...document.fonts].map(face=>face.load()));
+    await document.fonts.ready;
+    for (const name of fontNames) {
+      for (const variant of ['400','italic 400','700','italic 700']) {
+        const faces=await document.fonts.load(variant+' 16px '+name,'W1i0');
+        if(!faces.length || faces.some(f=>f.status!=='loaded')) throw Error('Missing face '+name+' '+variant);
+      }
+    }
     const {paper,ink,tone,accent,muted}=theme;
     mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',look:theme.look,
       handDrawnSeed:17,htmlLabels:false,flowchart:{htmlLabels:false,curve:'linear',useMaxWidth:false},
-      themeVariables:{background:paper,primaryColor:tone,primaryTextColor:ink,
+      fontFamily:label,themeVariables:{background:paper,primaryColor:tone,primaryTextColor:ink,
         primaryBorderColor:accent,lineColor:accent,secondaryColor:tone,tertiaryColor:paper,
         textColor:ink,nodeTextColor:ink,edgeLabelBackground:paper,clusterBkg:paper,
         clusterBorder:muted,actorBkg:tone,actorTextColor:ink,actorBorder:accent,actorLineColor:muted,
         signalColor:ink,signalTextColor:ink,labelTextColor:ink,labelBoxBkgColor:tone,
-        loopTextColor:ink,noteBkgColor:tone,noteTextColor:ink,fontFamily:'Arial, sans-serif',fontSize:'17px'}});
+        loopTextColor:ink,noteBkgColor:tone,noteTextColor:ink,fontFamily:label,fontSize:'16px'}});
     const figures=document.querySelectorAll('figure');
     if(figures.length!==diagrams.length) throw Error('Diagram count mismatch. Keep diagrams inside chapters.');
     for (const figure of figures) {
@@ -146,7 +170,20 @@ async function edition(browser,doc,id) {
     }
     document.querySelectorAll('script').forEach(el=>el.remove());
     await document.fonts.ready;
-  },{layout:layout(doc,id,theme),id,theme,title:doc.title,diagrams:doc.diagrams});
+  },{layout:layout(doc,id,theme,type),id,theme,title:doc.title,diagrams:doc.diagrams,
+    fontNames:type.names,label:type.label,licenses:type.licenses});
+  await page.emulateMedia({media:'print'});
+  await page.setViewportSize({width:635,height:960});
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const cover=document.querySelector('.cover');
+    // A4 with 21 mm side margins leaves 168 x 254 mm of usable space.
+    if(cover.getBoundingClientRect().height>956) cover.classList.add('compact');
+    if(cover.getBoundingClientRect().height>956) throw Error('Cover exceeds A4. Shorten the title, subtitle or author line.');
+    for (const el of document.querySelectorAll('h1,h2,h3,p,th,td,pre,nav a,figcaption,.folio')) {
+      if(el.scrollWidth>el.clientWidth+2) throw Error('Print overflow in '+el.tagName+': '+el.textContent.slice(0,55));
+    }
+  });
   const base=path.join(args.out,id);
   fs.writeFileSync(base+'.html',await page.content());
   await page.pdf({path:base+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,outline:true,tagged:true});

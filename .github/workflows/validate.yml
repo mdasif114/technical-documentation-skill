@@ -38,9 +38,19 @@ jobs:
         run: |
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           npm install --prefix scripts/book --ignore-scripts --no-audit --no-fund
+          npm ls --prefix scripts/book --depth=0
           export BOOK_CHROME="$(command -v google-chrome)"
           node scripts/book/build.cjs assets/book/sample.md --all --author "Mohammed Asif"
           python3 scripts/book/check.py book-output
+      - name: Check reading fonts across themes
+        run: |
+          export BOOK_CHROME="$(command -v google-chrome)"
+          for font in source-sans-3 ibm-plex-sans source-serif-4 literata; do
+            node scripts/book/build.cjs assets/book/sample.md --all --font "$font" --out "$RUNNER_TEMP/$font"
+            mkdir -p "book-output/$font"
+            cp "$RUNNER_TEMP/$font/minimalist.pdf" "book-output/$font/"
+            python3 scripts/book/check.py "$RUNNER_TEMP/$font" "$font"
+          done
       - name: Save review copies
         if: always()
         uses: actions/upload-artifact@v4
