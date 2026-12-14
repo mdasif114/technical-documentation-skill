@@ -133,7 +133,7 @@ async function edition(browser,doc,id) {
       }
     }
     const {paper,ink,tone,accent,muted}=theme;
-    mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',look:theme.look,
+    mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',layout:'dagre',look:theme.look,
       handDrawnSeed:17,htmlLabels:false,flowchart:{htmlLabels:false,curve:'linear',useMaxWidth:false},
       fontFamily:label,themeVariables:{background:paper,primaryColor:tone,primaryTextColor:ink,
         primaryBorderColor:accent,lineColor:accent,secondaryColor:tone,tertiaryColor:paper,
