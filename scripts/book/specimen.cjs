@@ -18,14 +18,14 @@ async function run(){
     await page.setContent(`<!doctype html><html lang="en"><title>Reading fonts · Technical Documentation Skill</title>
       <style>${css}
       @page{size:A4;margin:0}
-      *{box-sizing:border-box}body{margin:0;padding:16mm 20mm;font:11pt/1.4 BookInter;color:#17283b;print-color-adjust:exact}
+      *{box-sizing:border-box}body{margin:0;padding:20mm;font:11pt/1.4 BookInter;color:#17283b;print-color-adjust:exact}
       h1{font-size:29pt;font-weight:600;letter-spacing:-.04em;margin:2mm 0 1mm}
       small{font:600 8pt BookInter;letter-spacing:.1em;color:#08746b}
-      section{border-top:1px solid #bacbd2;margin-top:5.5mm;padding-top:3mm}
+      section{border-top:1px solid #bacbd2;margin-top:8mm;padding-top:5mm}
       header{display:flex;align-items:baseline;justify-content:space-between;font:600 12pt BookInter}
-      code{font:9pt BookJetbrainsMono;color:#43566d}
+      code{font:9pt BookJetbrainsMono;font-variant-ligatures:none;color:#43566d}
       p{margin:2mm 0 0;text-wrap:pretty}
-      footer{margin-top:7mm;font:10pt/1.55 BookInter;color:#43566d}
+      footer{border-top:1px solid #bacbd2;margin-top:8mm;padding-top:5mm;font:10pt/1.55 BookInter;color:#43566d}
       </style><body><small>TECHNICAL DOCUMENTATION SKILL &nbsp; / &nbsp; TYPE SPECIMEN</small>
       <h1>Choose a reading font</h1>
       Compare the same paragraph at each font’s book size. View at 100% or print at actual size.
@@ -33,6 +33,7 @@ async function run(){
       <footer>All five settings use Inter for tables, figure captions and diagram labels.<br>
       Code stays in JetBrains Mono &nbsp; <code>order_17 = €42.00 &nbsp; 0O &nbsp; 1lI &nbsp; !=</code></footer></body></html>`);
     await page.evaluate(async()=>{
+      await Promise.all([...document.fonts].map(face=>face.load()));
       await document.fonts.ready;
       if(document.body.getBoundingClientRect().height>1121) throw Error('Specimen exceeds A4');
     });

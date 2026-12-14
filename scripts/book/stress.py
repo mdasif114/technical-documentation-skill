@@ -33,6 +33,7 @@ EndMarker{i:02}.
     data = subprocess.check_output(['pdftotext','-bbox',str(folder/'blueprint.pdf'),'-'])
     pages = ET.fromstring(data).findall('.//{*}page')
     assert len(pages)>=14
+    checked_tables = 0
     for page in pages:
         words = page.findall('.//{*}word')
         assert len(words)>5, "Sparse or blank page"
@@ -40,7 +41,9 @@ EndMarker{i:02}.
             assert float(word.get('xMin'))>54 and float(word.get('xMax'))<542, word.text
         amounts=[float(w.get('xMax')) for w in words if w.text in ('€1.15','€789.20')]
         if amounts:
+            checked_tables += 1
             assert len(amounts)==2 and abs(amounts[0]-amounts[1])<1.5, amounts
+    assert checked_tables == 12, (checked_tables, "expected 12 sets of amounts")
     for i in range(1,13):
         assert f'EndMarker{i:02}.' in data.decode()
     print('Long manuscript passed:', len(pages),'pages')
