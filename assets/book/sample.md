@@ -2,13 +2,11 @@
 
 A field guide to reliable payments
 
-## When a timeout tells you too little
+## What did the timeout mean?
 
-A customer cancels order 17. The shop asks its payment provider to return €42. The connection closes before the provider replies. What should the customer see?
+A customer cancels order 17. The shop requests a €42 refund. The connection closes before the payment provider replies.
 
-### One symptom, two outcomes
-
-The request may have stopped before it reached the provider. Or the provider may have completed the refund and lost the reply. In either case, the shop has the same evidence. It has no receipt.
+The request could have been lost. The provider could also have paid the refund and lost the reply. Either way, the shop has no receipt.
 
 > **Support note.** “We are checking your refund. You do not need to submit another request.”
 
@@ -16,7 +14,7 @@ The request may have stopped before it reached the provider. Or the provider may
 
 ```mermaid
 flowchart TD
-  A["Refund requested"] --> B{"Receipt received?"}
+  B{"Receipt received?"}
   B -->|Yes| C["Confirm refund"]
   B -->|No| D["Check provider record"]
   D -->|Paid| C
@@ -25,7 +23,7 @@ flowchart TD
 
 *The recovery decision depends on the provider record.*
 
-In this fictional store, a missing reply opens a review. Only a confirmed result closes it.
+Before retrying, look up the original transaction. A second request could issue a second refund.
 
 ## One cancellation, one refund
 

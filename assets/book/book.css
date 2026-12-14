@@ -12,18 +12,20 @@ li { margin:.28em 0 }
 .cover { break-before:auto; border-top:2pt solid var(--accent); padding-top:5mm }
 .eyebrow, figcaption, .folio { font: bold 9pt/1.35 Arial,sans-serif; text-transform:uppercase; letter-spacing:.13em; color:var(--accent) }
 .folio { display:flex; justify-content:space-between; gap:1em; flex-wrap:wrap }
-.title { margin-top:16mm; font-size:3.55em; font-weight:700; letter-spacing:-.045em; text-wrap:balance }
+.title { margin-top:23mm; font-size:3.55em; font-weight:700; letter-spacing:-.045em; text-wrap:balance }
 .subtitle { color:var(--muted); font-size:1.25em; line-height:1.34; margin:5mm 0 0; max-width:32em }
-.plate { margin:12mm 0; width:100%; display:block; color:var(--accent); height:78mm }
+.plate { margin:18mm 0; width:100%; display:block; color:var(--accent); height:82mm }
 .author { border-top:1px solid var(--muted); padding-top:5mm; font:normal 13pt/1.3 var(--heading) }
 nav h1 { margin-bottom:13mm }
+nav a span { flex:1 }
+nav a i { color:var(--accent); font-style:normal }
 nav a { display:flex; padding:4mm 0; gap:6mm; align-items:baseline; color:inherit; font:1.2em/1.35 var(--heading); border-top:1px solid var(--muted); text-decoration:none; break-inside:avoid }
 nav b { color:var(--accent); font:normal 11pt monospace }
 article>header { border-top:1.5pt solid var(--accent); padding:4mm 0 3mm; break-inside:avoid; break-after:avoid }
 article header .eyebrow { margin-bottom:6mm }
 article>p:first-of-type { font-size:1.09em }
 figure { margin:6mm 0; counter-increment:figure; break-inside:avoid }
-figure svg { display:block; width:100%; height:auto; max-height:130mm; margin:auto }
+figure svg { display:block; width:100%; height:auto; max-height:115mm; margin:auto }
 figcaption { font-size:8.5pt; text-transform:none; letter-spacing:.01em; margin:3mm 0 1mm; color:var(--muted) }
 figcaption::before { content:"Figure " counter(figure) "   /   "; color:var(--accent) }
 summary { color:var(--accent); font:10pt Arial; cursor:pointer }

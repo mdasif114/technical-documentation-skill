@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(file, 'utf8');
 const themes = JSON.parse(read(path.join(assets, 'themes.json')));
 const {values:args, positionals} = parseArgs({allowPositionals:true, options:{
   theme:{type:'string',default:'minimalist'}, out:{type:'string',default:'book-output'},
-  author:{type:'string',default:''}, all:{type:'boolean'}, list:{type:'boolean'}
+  author:{type:'string',default:''}, series:{type:'string',default:''}, all:{type:'boolean'}, list:{type:'boolean'}
 }});
 if (args.list) { console.log(Object.keys(themes).join('\n')); process.exit(0); }
 if (positionals.length !== 1 || !Object.hasOwn(themes,args.theme)) {
@@ -79,11 +79,11 @@ function layout(doc, id, theme) {
     '@top-left{content:"'+escCSS(doc.title)+'";color:'+theme.muted+';font:9pt Arial}'+
     '@bottom-right{content:counter(page);color:'+theme.accent+';font:bold 10pt Arial}}'+
     '@page:first{@top-left{content:none}@bottom-right{content:none}}';
-  const toc = doc.chapters.map((c,i)=>'<a href="#chapter-'+(i+1)+'"><b>'+number(i+1)+'</b>'+escape(c.title)+'</a>').join('');
+  const toc = doc.chapters.map((c,i)=>'<a href="#chapter-'+(i+1)+'"><b>'+number(i+1)+'</b><span>'+escape(c.title)+'</span><i>↗</i></a>').join('');
   const chapters = doc.chapters.map((c,i)=>'<article id="chapter-'+(i+1)+'"><header><div class="eyebrow">Chapter '+
     number(i+1)+'</div><h1>'+escape(c.title)+'</h1></header>'+c.html+'</article>').join('');
   const author = args.author ? '<div class="author">'+escape(args.author)+'</div>' : '';
-  return {css,chapters,intro:doc.intro,cover:'<section class="cover"><div class="folio"><span>'+escape(theme.label)+
+  return {css,chapters,intro:doc.intro,cover:'<section class="cover"><div class="folio"><span>'+escape(args.series || (args.all ? theme.label : ''))+
     '</span><span>'+doc.chapters.length+(doc.chapters.length===1?' chapter':' chapters')+'</span></div>'+
     '<h1 class="title">'+escape(doc.title)+'</h1><div class="subtitle"></div>'+
     plate(id)+author+'</section><nav><h1>Contents</h1>'+toc+'</nav>'};
