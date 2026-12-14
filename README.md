@@ -8,14 +8,18 @@ Write or review technical documentation with **C4 architecture views, editable M
 
 Build a PDF and a standalone HTML book from the same Markdown manuscript. Each edition includes a cover, linked contents, chapter breaks, running titles, page numbers, highlighted code and numbered Mermaid figures.
 
+![Covers in Coffee and Pen, Midnight, Minimalist, Enterprise, Blueprint and Academic](samples/themes.jpg)
+
+Select a theme name to open the corresponding four page sample PDF.
+
 | Theme | Command value | Design |
 | --- | --- | --- |
-| Coffee & Pen | `coffee-and-pen` | Cream paper, serif prose and sketched flowcharts |
-| Midnight | `midnight` | Deep navy and turquoise for screen reading |
-| Minimalist | `minimalist` | White paper and quiet typography |
-| Enterprise | `enterprise` | Blue rules and structured business tables |
-| Blueprint | `blueprint` | Cyan diagrams and a drafting grid on the cover |
-| Academic | `academic` | Serif pages with centred headings and burgundy accents |
+| [Coffee & Pen](samples/coffee-and-pen.pdf) | `coffee-and-pen` | Cream paper, serif prose and sketched flowcharts |
+| [Midnight](samples/midnight.pdf) | `midnight` | Deep navy and turquoise for screen reading |
+| [Minimalist](samples/minimalist.pdf) | `minimalist` | White paper and quiet typography |
+| [Enterprise](samples/enterprise.pdf) | `enterprise` | Blue rules and structured business tables |
+| [Blueprint](samples/blueprint.pdf) | `blueprint` | Cyan diagrams and a drafting grid on the cover |
+| [Academic](samples/academic.pdf) | `academic` | Serif pages with centred headings and burgundy accents |
 
 > Use $technical-documentation-skill to write a short book about reliable payments in Coffee & Pen. Include an annotated Mermaid diagram. Export PDF, HTML and the Markdown source.
 
