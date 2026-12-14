@@ -19,6 +19,8 @@ jobs:
           python -m unittest discover -s scripts
       - name: Render all example diagrams
         run: |
-          npm install --prefix "$RUNNER_TEMP/diagrams" @mermaid-js/mermaid-cli@11.12.0
+          export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome)"
+          test -x "$PUPPETEER_EXECUTABLE_PATH"
+          PUPPETEER_SKIP_DOWNLOAD=true npm install --prefix "$RUNNER_TEMP/diagrams" @mermaid-js/mermaid-cli@11.12.0
           export PATH="$RUNNER_TEMP/diagrams/node_modules/.bin:$PATH"
           "$RUNNER_TEMP/skill-check/bin/python" scripts/validate.py --render
