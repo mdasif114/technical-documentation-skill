@@ -2,7 +2,21 @@
 
 Write or review technical documentation with **C4 architecture views, editable Mermaid diagrams and acceptance tests**. Follow a request from business rule to observable outcome. Show what the evidence supports and flag what still needs checking.
 
-[Install in Codex](#try-it-in-codex) · [Skill instructions](SKILL.md) · [Diagram guide](references/views.md) · [Document formats](references/document-selection.md) · [MIT licence](LICENSE)
+[Explore the live book gallery](https://mdasif114.github.io/technical-documentation-skill/) · [View on skills.sh](https://www.skills.sh/mdasif114/technical-documentation-skill/technical-documentation-skill) · [Skill instructions](SKILL.md) · [Diagram guide](references/views.md) · [Document formats](references/document-selection.md) · [MIT licence](LICENSE)
+
+## Quick start
+
+From your project directory, use Node.js 22.20 or later to install the skill for Codex.
+
+```sh
+npx skills add mdasif114/technical-documentation-skill -a codex
+```
+
+This installs the public skill in `.agents/skills/technical-documentation-skill` for the current project. Review the [instructions](SKILL.md) and [scripts](scripts/) before use. The CLI records the source in `skills-lock.json`. See [manual installation](#try-it-in-codex) for other options.
+
+Open a fresh Codex session and try this prompt.
+
+> Use $technical-documentation-skill to trace a request from API entry to storage. Draw a Mermaid sequence diagram, cite the code that confirms each step and explain what happens if the reply is lost.
 
 ## Six book themes
 
@@ -23,7 +37,7 @@ Select a theme name to open the corresponding four page sample PDF.
 
 > Use $technical-documentation-skill to write a short book about reliable payments in Coffee & Pen. Include an annotated Mermaid diagram. Export PDF, HTML and the Markdown source.
 
-Try the [sample manuscript](assets/book/sample.md) from a full clone. The optional exporter uses Node 22.13 or later and Google Chrome. Run the commands from the skill directory. Repeat the installation after updating a clone so the dependencies match the lockfile.
+Try the [sample manuscript](assets/book/sample.md) from the installed skill directory or a full clone. The optional exporter uses Node 22.13 or later and Google Chrome. Run the commands from the skill directory. Repeat the installation after updating a clone so the dependencies match the lockfile.
 
 ```sh
 npm ci --prefix scripts/book --ignore-scripts
@@ -84,7 +98,7 @@ This is one possible schedule. The worker can claim the job before the portal re
 
 ## Try it in Codex
 
-### Personal installation
+### Optional installation across projects
 
 Run once from a terminal on macOS or Linux to make the skill available across projects.
 
@@ -93,7 +107,7 @@ mkdir -p "$HOME/.agents/skills"
 git clone https://github.com/mdasif114/technical-documentation-skill.git "$HOME/.agents/skills/technical-documentation-skill"
 ```
 
-Open a new Codex session in a project. Try this prompt.
+Open a new Codex session in a project. For a closer look at architecture, try this prompt.
 
 > Use $technical-documentation-skill to trace one request through this project. Show a C4 container view and a sequence diagram. Cite the handlers that establish when the request becomes durable. Explain what happens if the reply is lost.
 

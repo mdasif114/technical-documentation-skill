@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical Documentation Skill · Mermaid diagrams and technical books</title>
+  <meta name="description" content="Write technical documentation in Codex. Trace a service request, draw editable Mermaid and C4 views, and publish Markdown as a PDF or offline HTML book. Explore six real sample editions.">
+  <link rel="canonical" href="https://mdasif114.github.io/technical-documentation-skill/">
+  <meta name="theme-color" content="#fcf8ef">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Technical Documentation Skill">
+  <meta property="og:description" content="Follow a missing refund through a flowchart, a database constraint and three recovery tests. Read the same manuscript in six book themes.">
+  <meta property="og:url" content="https://mdasif114.github.io/technical-documentation-skill/">
+  <meta property="og:image" content="https://mdasif114.github.io/technical-documentation-skill/social-preview.jpg">
+  <meta property="og:image:alt" content="Technical Documentation Skill. Markdown, Mermaid and PDF. An open book with a vermilion cover.">
+  <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">Technical Documentation Skill</a>
+    <nav aria-label="Main"><a href="#example">Example</a><a href="#install">Install</a><a href="https://github.com/mdasif114/technical-documentation-skill">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="book-title">
+      <div class="intro">
+        <p class="label">Open source &nbsp; / &nbsp; Codex &nbsp; / &nbsp; MIT</p>
+        <h1 id="book-title">Technical<br>Documentation<br><em>Skill</em></h1>
+        <p class="lead">Trace one request through a system. Turn the evidence into clear prose, editable Mermaid diagrams and a book you can read offline.</p>
+        <div class="actions"><a class="cta" href="#install">Install the skill <span aria-hidden="true">↓</span></a><a class="under" href="sample.md">View Markdown</a></div>
+        <div class="theme">
+          <h2 class="label">Choose a book theme</h2>
+          <div class="choices" aria-label="Sample editions">
+            <a href="samples/coffee-and-pen.pdf" data-theme="coffee-and-pen" style="--chip:#934025">Coffee &amp; Pen</a>
+            <a href="samples/midnight.pdf" data-theme="midnight" style="--chip:#10172b">Midnight</a>
+            <a href="samples/minimalist.pdf" data-theme="minimalist" style="--chip:#fff">Minimalist</a>
+            <a href="samples/enterprise.pdf" data-theme="enterprise" style="--chip:#155ba5">Enterprise</a>
+            <a href="samples/blueprint.pdf" data-theme="blueprint" style="--chip:#246786">Blueprint</a>
+            <a href="samples/academic.pdf" data-theme="academic" style="--chip:#77233b">Academic</a>
+          </div>
+          <p class="small"><a href="samples/reading-fonts.pdf">Compare the five reading fonts <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="stage">
+          <a class="sheet" href="samples/coffee-and-pen.pdf" id="open" aria-label="Read the full Coffee &amp; Pen PDF">
+            <img id="page" src="pages/coffee-and-pen-1.jpg" width="900" height="1273" fetchpriority="high" alt="The missing receipt, a field guide to reliable payments. Coffee &amp; Pen cover.">
+          </a>
+        </div>
+        <div class="toolbar">
+          <div class="controls" hidden>
+            <button type="button" id="prev" aria-label="Previous page">←</button>
+            <span id="counter" role="status">1 / 4</span>
+            <button type="button" id="next" aria-label="Next page">→</button>
+          </div>
+          <a class="under" id="read" href="samples/coffee-and-pen.pdf">Read PDF <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="example">
+      <div class="wrap spread">
+        <div>
+          <p class="label">Inside the book &nbsp; / &nbsp; Chapter 01</p>
+          <h2>The refund timed out.<br><em>Did it go through?</em></h2>
+          <p class="lead">A shop requests a €42 refund. The connection closes before the reply arrives. The provider may already have paid the customer.</p>
+          <p>In this fictional example, the worker checks the original operation before trying again. A database key can prevent a duplicate local record. Only the provider can confirm what happened to the money.</p>
+          <div class="actions"><a class="cta" href="samples/coffee-and-pen.pdf#page=3" id="show">See the decision flow <span aria-hidden="true">↗</span></a>
+          <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/event-driven.md">Kafka sequence</a></div>
+        </div>
+        <figure>
+          <a id="inside" href="samples/coffee-and-pen.pdf#page=3"><img id="diagram" src="pages/coffee-and-pen-3.jpg" width="900" height="1273" alt="The recovery flow confirms the refund with a receipt or a paid provider record. Unclear outcomes go to review." loading="lazy"></a>
+          <figcaption>Page 3 &nbsp; / &nbsp; <span id="edition">Coffee &amp; Pen</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap setup" id="install">
+      <div>
+        <p class="label">Get started &nbsp; / &nbsp; Codex</p>
+        <h2>Try it on<br><em>your project.</em></h2>
+        <p>Use Node.js 22.20 or later for the skills CLI. Run the command in your project and open a fresh Codex session. The PDF and HTML exporter also needs Chrome and a local setup step.</p>
+        <a class="under" href="https://github.com/mdasif114/technical-documentation-skill#six-book-themes">Book export guide <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <div class="snippet"><div><h3 class="label">01 &nbsp; Install</h3><button hidden type="button" class="copy" aria-label="Copy install command">Copy</button></div>
+          <code>npx skills add mdasif114/technical-documentation-skill -a codex</code>
+        </div>
+        <div class="snippet"><div><h3 class="label">02 &nbsp; Try this prompt</h3><button hidden type="button" class="copy" aria-label="Copy sample prompt">Copy</button></div>
+          <p>Use $technical-documentation-skill to trace one request from API entry to storage. Draw a Mermaid sequence diagram, cite the code that confirms each step and explain what happens if the reply is lost.</p>
+        </div>
+        <span class="sr" id="feedback" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Mohammed Asif</span><a href="https://github.com/mdasif114/technical-documentation-skill/blob/main/LICENSE">MIT licence</a><a href="https://github.com/mdasif114/technical-documentation-skill/tree/main/examples">All examples ↗</a></footer>
+</body>
+</html>
