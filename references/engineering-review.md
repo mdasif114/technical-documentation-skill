@@ -1,4 +1,4 @@
-# Review as a distinguished engineer
+# Review as a software engineer
 
 Begin with an invariant in user language, such as “a cancelled order must never be dispatched”. Trace the smallest sequence that could violate it. Select checks that could change the decision.
 

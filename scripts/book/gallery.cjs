@@ -15,7 +15,10 @@ async function check(){
     assert.equal(themes.length,6);
     const tasks=await page.locator('#capabilities details').all();
     assert.equal(tasks.length,6);
-    assert.equal(await page.locator('.review dt').count(),4);
+    assert.deepEqual(await page.locator('.review dt').allTextContents(),
+      ['Software engineer','Software architect','Business analyst','Technical writer']);
+    assert.equal(await page.locator('#install code').textContent(),'npx skills add mdasif114/technical-documentation-skill');
+    assert.equal(await page.locator('#install a[href$="#use-in-a-chat"]').count(),1);
     for(const width of [1280,820,390,320]){
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Page overflow at '+width);
@@ -23,7 +26,8 @@ async function check(){
         const summary=task.locator('summary');
         await summary.click();
         assert.ok(await task.locator('.copy').isVisible());
-        assert.ok((await task.locator('p').textContent()).startsWith('Use $technical-documentation-skill'));
+        const prompt = await task.locator('.snippet > :last-child').textContent();
+        assert.ok(prompt.trim().length > 40 && !prompt.includes('$technical-documentation-skill'));
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
         await summary.click();
       }

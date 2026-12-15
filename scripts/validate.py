@@ -81,8 +81,10 @@ def validate(root, draw=False):
             0 < len(meta["description"].strip()) <= 1024, "Invalid description")
     ui = yaml.safe_load((root / "agents/openai.yaml").read_text(encoding="utf-8"))["interface"]
     require(ui["display_name"] and ui["short_description"], "Missing interface metadata")
-    for value in [ui["default_prompt"], (root / "README.md").read_text(encoding="utf-8")]:
-        require("$" + NAME in value, "Invocation mismatch")
+    require("$" + NAME in ui["default_prompt"], "Codex invocation mismatch")
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    command = f"npx skills add mdasif114/{NAME}"
+    require(f"\n{command}\n" in readme, "Missing portable installation command")
     docs = [root / "README.md", root / "SKILL.md"]
     for folder in ("examples", "references", "assets/templates", "assets/book"):
         docs.extend(sorted((root / folder).rglob("*.md")))

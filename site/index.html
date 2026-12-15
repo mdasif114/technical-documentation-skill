@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Technical Documentation Skill · Architecture, requirements and design reviews</title>
-  <meta name="description" content="Use Codex to document a codebase, design a system, draw editable Mermaid diagrams and review requirements from four perspectives. Explore six worked examples.">
+  <meta name="description" content="Use an AI agent to document a codebase, design a system, draw editable Mermaid diagrams and review requirements from four perspectives. Explore six worked examples.">
   <link rel="canonical" href="https://mdasif114.github.io/technical-documentation-skill/">
   <meta name="theme-color" content="#fcf8ef">
   <meta property="og:type" content="website">
@@ -28,9 +28,9 @@
   <main id="main">
     <section class="wrap hero" aria-labelledby="purpose">
       <div class="intro">
-        <p class="label">Open source &nbsp; / &nbsp; Codex &nbsp; / &nbsp; MIT</p>
+        <p class="label">Open source &nbsp; / &nbsp; Agent Skills &nbsp; / &nbsp; MIT</p>
         <h1 id="purpose">Document how<br>your system<br><em>really works.</em></h1>
-        <p class="lead">Start with code, requirements or a design idea. Use Codex to write a technical guide, draw the architecture or review an existing design against the evidence.</p>
+        <p class="lead">Start with code, requirements or a design idea. Ask your AI agent to write a technical guide, draw the architecture or review an existing design against the evidence.</p>
         <div class="actions"><a class="cta" href="#install">Install the skill ↓</a><a class="under" href="#capabilities">Try six examples</a></div>
       </div>
       <aside class="review">
@@ -38,7 +38,7 @@
         <h2>Would you retry a €42 refund?</h2>
         <p>In this fictional shop, the connection drops before the payment provider replies.</p>
         <dl>
-          <dt>Distinguished engineer</dt><dd>Can a second attempt pay twice? Test a lost reply after the provider has issued the refund.</dd>
+          <dt>Software engineer</dt><dd>Can a second attempt pay twice? Test a lost reply after the provider has issued the refund.</dd>
           <dt>Software architect</dt><dd>The shop owns the request. The provider holds the evidence that money moved.</dd>
           <dt>Business analyst</dt><dd>If the outcome is unclear, hold the request for review. The customer should see a pending status.</dd>
           <dt>Technical writer</dt><dd>Give support a clear reply. “We’re checking your refund. No further action is needed.”</dd>
@@ -52,43 +52,43 @@
       <p>Open a task for a sample prompt and a worked example. Adapt the prompt to your project.</p>
       <details>
         <summary><span class="label">01</span><strong>Understand</strong><span>Can a customer cancel an order while packing starts?</span></summary>
-        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy understand prompt">Copy</button></div>
-          <p>Use $technical-documentation-skill to trace cancellation and packing through the order service. Cite the exact condition that lets one operation win. Flag any missing evidence.</p></div>
+        <div class="task"><div class="snippet"><div><h3 class="label">Example prompt</h3><button hidden class="copy" type="button" aria-label="Copy understand prompt">Copy</button></div>
+          <p>Use the Technical Documentation Skill to trace cancellation and packing through the order service. Cite the exact condition that lets one operation win. Flag any missing evidence.</p></div>
           <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/microservices.md">See the conditional write →</a>
         </div>
       </details>
       <details>
         <summary><span class="label">02</span><strong>Design</strong><span>How much capacity survives a zone outage?</span></summary>
-        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy design prompt">Copy</button></div>
-          <p>Use $technical-documentation-skill to draft a high level design for a report service with two worker pools. Estimate the backlog if one zone fails. State the assumptions and compare two sizing options.</p></div>
+        <div class="task"><div class="snippet"><div><h3 class="label">Example prompt</h3><button hidden class="copy" type="button" aria-label="Copy design prompt">Copy</button></div>
+          <p>Use the Technical Documentation Skill to draft a high level design for a report service with two worker pools. Estimate the backlog if one zone fails. State the assumptions and compare two sizing options.</p></div>
           <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/cloud-recovery.md">Compare deployment options →</a>
         </div>
       </details>
       <details>
         <summary><span class="label">03</span><strong>Visualise</strong><span>What happens when a refund reply goes missing?</span></summary>
-        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy visualise prompt">Copy</button></div>
-          <p>Use $technical-documentation-skill to draw a C4 container view for the refund service and an editable Mermaid sequence diagram for the lost reply. Mark each durable write and who owns recovery.</p></div>
+        <div class="task"><div class="snippet"><div><h3 class="label">Example prompt</h3><button hidden class="copy" type="button" aria-label="Copy visualise prompt">Copy</button></div>
+          <p>Use the Technical Documentation Skill to draw a C4 container view for the refund service and an editable Mermaid sequence diagram for the lost reply. Mark each durable write and who owns recovery.</p></div>
           <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/event-driven.md">Follow the Kafka sequence →</a>
         </div>
       </details>
       <details>
         <summary><span class="label">04</span><strong>Write</strong><span>Which invoices need a human decision?</span></summary>
-        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy write prompt">Copy</button></div>
-          <p>Use $technical-documentation-skill to write business requirements for invoice intake. Define the rule for possible duplicates, name the reviewer and give an acceptance test for each outcome.</p></div>
+        <div class="task"><div class="snippet"><div><h3 class="label">Example prompt</h3><button hidden class="copy" type="button" aria-label="Copy write prompt">Copy</button></div>
+          <p>Use the Technical Documentation Skill to write business requirements for invoice intake. Define the rule for possible duplicates, name the reviewer and give an acceptance test for each outcome.</p></div>
           <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/invoice-automation.md">Read the acceptance tests →</a>
         </div>
       </details>
       <details>
         <summary><span class="label">05</span><strong>Review</strong><span>Can an AI agent change a delivery address?</span></summary>
-        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy review prompt">Copy</button></div>
-          <p>Use $technical-documentation-skill to review an address change workflow from engineering, architecture, business analysis and technical writing perspectives. Check what happens if packing starts after confirmation. Give evidence and one test per finding.</p></div>
+        <div class="task"><div class="snippet"><div><h3 class="label">Example prompt</h3><button hidden class="copy" type="button" aria-label="Copy review prompt">Copy</button></div>
+          <p>Use the Technical Documentation Skill to review an address change workflow from engineering, architecture, business analysis and technical writing perspectives. Check what happens if packing starts after confirmation. Give evidence and one test per finding.</p></div>
           <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/agentic-ai.md">Inspect the permission checks →</a>
         </div>
       </details>
       <details>
         <summary><span class="label">06</span><strong>Publish</strong><span>How would the same guide look in print?</span></summary>
-        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy publish prompt">Copy</button></div>
-          <p>Use $technical-documentation-skill to write a short technical book about a lost refund receipt. Include a Mermaid decision flow and three recovery tests. Keep the Markdown and export a Coffee &amp; Pen PDF and offline HTML book.</p></div>
+        <div class="task"><div class="snippet"><div><h3 class="label">Example prompt</h3><button hidden class="copy" type="button" aria-label="Copy publish prompt">Copy</button></div>
+          <p>Use the Technical Documentation Skill to write a short technical book about a lost refund receipt. Include a Mermaid decision flow and three recovery tests. Keep the Markdown and export a Coffee &amp; Pen PDF and offline HTML book.</p></div>
           <a class="under" href="#publish">Compare six editions →</a>
         </div>
       </details>
@@ -146,17 +146,19 @@
     </section>
     <section class="wrap setup" id="install">
       <div>
-        <p class="label">Get started &nbsp; / &nbsp; Codex</p>
+        <p class="label">Get started &nbsp; / &nbsp; Agent Skills</p>
         <h2>Try it on<br><em>your project.</em></h2>
-        <p>Use Node.js 22.20 or later for the skills CLI. Run the command in your project and open a fresh Codex session. The PDF and HTML exporter also needs Chrome and a local setup step.</p>
-        <a class="under" href="https://github.com/mdasif114/technical-documentation-skill#six-book-themes">Book export guide <span aria-hidden="true">↗</span></a>
+        <p>Run the command in your project with Node.js 22.20 or later. Choose your agent if prompted, then start a new session. PDF and offline HTML exports need Chrome and local setup.</p>
+        <p><a class="under" href="https://github.com/mdasif114/technical-documentation-skill#agent-compatibility">Check agent compatibility</a> for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and Windsurf.</p>
+        <p>Using a chat assistant? <a class="under" href="https://github.com/mdasif114/technical-documentation-skill#use-in-a-chat">Copy the standalone prompt</a></p>
+        <a class="under" href="https://github.com/mdasif114/technical-documentation-skill#six-book-themes">Book export guide <span aria-hidden="true">↗</span></a> · <a class="under" href="https://www.skills.sh/mdasif114/technical-documentation-skill/technical-documentation-skill">View on skills.sh ↗</a>
       </div>
       <div>
         <div class="snippet"><div><h3 class="label">01 &nbsp; Install</h3><button hidden type="button" class="copy" aria-label="Copy install command">Copy</button></div>
-          <code>npx skills add mdasif114/technical-documentation-skill -a codex</code>
+          <code>npx skills add mdasif114/technical-documentation-skill</code>
         </div>
         <div class="snippet"><div><h3 class="label">02 &nbsp; Try this prompt</h3><button hidden type="button" class="copy" aria-label="Copy sample prompt">Copy</button></div>
-          <p>Use $technical-documentation-skill to trace one request from API entry to storage. Draw a Mermaid sequence diagram, cite the code that confirms each step and explain what happens if the reply is lost.</p>
+          <p>Use the Technical Documentation Skill to trace one request from API entry to storage. Draw a Mermaid sequence diagram, cite the code that confirms each step and explain what happens if the reply is lost.</p>
         </div>
         <span class="sr" id="feedback" role="status"></span>
       </div>

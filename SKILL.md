@@ -1,6 +1,6 @@
 ---
 name: technical-documentation-skill
-description: Write or review themed PDF and HTML books, software documentation, engineering articles, architecture decisions, business requirements and system designs from code or a brief. Create editable Mermaid workflows, C4 views and sequence diagrams. Use for technical explanations and documentation reviews, including ambiguous requirements and conflicting implementation evidence.
+description: Explain code and requirements, design software systems, and write or review technical documentation. Use for architecture decisions, API guides, business rules, acceptance criteria, editable Mermaid diagrams, C4 views, and technical books with optional PDF or offline HTML export.
 ---
 
 # Technical Documentation Skill
@@ -11,14 +11,14 @@ Start with the reader's decision or task. Deliver the requested document, diagra
 
 Infer the audience, scope, deliverable and whether the subject is existing, proposed or illustrative. Ask only if a missing answer would materially change the result. Otherwise name the consequential assumption and proceed. Use the user's format and terminology.
 
-Read only the relevant guidance. For a multidisciplinary review use the applicable perspectives below, then combine duplicate findings.
+Use only sources and tools available in this session. If a linked guide or repository is unavailable, work from supplied excerpts and identify any missing evidence that affects the answer. Read only the relevant guidance. For a multidisciplinary review use the applicable perspectives below, then combine duplicate findings.
 
-* **Distinguished engineer** · For correctness, performance, recovery and operational risk, read [engineering review](references/engineering-review.md). For messaging or cross service writes add [distributed systems](references/distributed-systems.md).
+* **Software engineer** · For correctness, performance, recovery and operational risk, read [engineering review](references/engineering-review.md). For messaging or cross service writes add [distributed systems](references/distributed-systems.md).
 * **Software architect** · For boundaries, quality attributes and tradeoffs read [architecture](references/software-architecture.md). For a specific choice use [decision records](references/architecture-decisions.md).
 * **Business analyst** · For actors, rules, scope and acceptance criteria read [business analysis](references/business-analysis.md).
 * **Technical writer** · For explanations, audience changes, tutorials and editing read [technical writing](references/technical-writing.md).
 * For agents, retrieval or tool execution add [AI architecture](references/ai-architecture.md). For sensitive data or privileged actions add [security and privacy](references/security-and-privacy.md).
-* For book writing, chapter planning, PDF or HTML editions, or a named theme, use [book themes and publishing](references/book-themes.md). Offer Coffee & Pen, Midnight, Minimalist, Enterprise, Blueprint and Academic when asked for options. Use Inter by default for book text, respect the requested reading font and check typography after layout. Use the local builder for requested exports.
+* For book writing, chapter planning, PDF or HTML editions, or a named theme, use [book themes and publishing](references/book-themes.md). Offer Coffee & Pen, Midnight, Minimalist, Enterprise, Blueprint and Academic when asked for options. Use Inter by default for book text, respect the requested reading font and check typography after layout. Use the local builder for requested exports when available. Without execution access, supply the Markdown manuscript and local build instructions. Claim an export only after checking the resulting file.
 * For a full document or an ambiguous format, choose a structure from [document selection](references/document-selection.md). For visual requests read [diagram standards](references/views.md) and, for styled figures or exports, [visual design](references/visual-design.md).
 
 ## Establish what is known
