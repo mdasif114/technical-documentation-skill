@@ -174,39 +174,15 @@ A chat without repository access can only analyse what you supply. To produce a 
 
 ## Manual installation
 
-### Optional installation across projects
+### Review before installing
 
-For a personal installation, append `-g` to the quick start command. Alternatively, the following macOS and Linux example is for agents that scan `~/.agents/skills/`.
-
-```sh
-mkdir -p "$HOME/.agents/skills"
-git clone https://github.com/mdasif114/technical-documentation-skill.git "$HOME/.agents/skills/technical-documentation-skill"
-```
-
-Open a new agent session in a project. For a closer look at architecture, try this prompt.
-
-> Use the Technical Documentation Skill to trace one request through this project. Show a C4 container view and a sequence diagram. Cite the handlers that establish when the request becomes durable. Explain what happens if the reply is lost.
-
-To update an unmodified personal clone, run `git -C "$HOME/.agents/skills/technical-documentation-skill" pull --ff-only`. If Git reports a conflict with an untracked `scripts/book/package-lock.json` from an earlier installation, move that file outside the clone before retrying. For book exports, run `npm ci --prefix scripts/book --ignore-scripts` from the updated skill directory.
+For a trial without changing agent settings, use the [chat prompt](#use-in-a-chat). To inspect a specific version, open a commit on GitHub and download its source archive. Extract it to a temporary directory outside your agent’s skills folders. Review [SKILL.md](SKILL.md), the [guides](references/) and any [scripts](scripts/) you plan to run. The quick start command follows the current public version.
 
 ### Shared project installation
 
-For agents that scan `.agents/skills/`, use the following snapshot. For other agents, change the destination and parent directory to match the table above. From the project root, copy a snapshot without embedding another Git repository. The command stops if the destination already exists. Review the copied files before committing them with your project.
+For a reviewed snapshot, use your agent’s project directory from the table above. Place the reviewed files in a folder named `technical-documentation-skill`. Keep `SKILL.md`, `references/`, `assets/`, `scripts/` and `LICENSE` together. Include `agents/` for the optional Codex interface. Review changes before committing to a shared project. Keep the full clone for examples, samples and contributor tests.
 
-```sh
-(
-  set -eu
-  dest=.agents/skills/technical-documentation-skill
-  mkdir -p .agents/skills
-  temp=$(mktemp -d)
-  trap 'rm -rf "$temp"' EXIT
-  git clone --depth 1 https://github.com/mdasif114/technical-documentation-skill.git "$temp/source"
-  mkdir "$dest"
-  cp -R "$temp/source/SKILL.md" "$temp/source/agents" "$temp/source/references" "$temp/source/assets" "$temp/source/scripts" "$temp/source/LICENSE" "$dest/"
-)
-```
-
-For manual installation, copy [SKILL.md](SKILL.md), [agents](agents/), [references](references/), [assets](assets/), [scripts](scripts/) and [LICENSE](LICENSE) into the same named directory. For a shared update, review the differences and replace these files together. Keep local edits separately.
+To update, compare the new version with the existing folder and preserve local edits. Refresh the optional [book dependencies](#six-book-themes) if the lockfile changes. To remove a manual installation, first check whether other agents share the directory or link to it.
 
 **Upgrading from Version 1.** The previous invocation was `$technical-content-architect`. Install the new version in the matching `technical-documentation-skill` directory. Check for local edits before retiring the old directory. If Git tracks the old directory as a submodule, review that project's submodule configuration before changing it.
 

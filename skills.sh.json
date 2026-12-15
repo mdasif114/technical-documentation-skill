@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Technical documentation",
+      "description": "Trace code, design systems, draw Mermaid and C4 diagrams, review requirements and publish technical guides.",
+      "skills": ["technical-documentation-skill"]
+    }
+  ]
+}
