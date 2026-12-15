@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Technical Documentation Skill · Mermaid diagrams and technical books</title>
-  <meta name="description" content="Write technical documentation in Codex. Trace a service request, draw editable Mermaid and C4 views, and publish Markdown as a PDF or offline HTML book. Explore six real sample editions.">
+  <title>Technical Documentation Skill · Architecture, requirements and design reviews</title>
+  <meta name="description" content="Use Codex to document a codebase, design a system, draw editable Mermaid diagrams and review requirements from four perspectives. Explore six worked examples.">
   <link rel="canonical" href="https://mdasif114.github.io/technical-documentation-skill/">
   <meta name="theme-color" content="#fcf8ef">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Technical Documentation Skill">
-  <meta property="og:description" content="Follow a missing refund through a flowchart, a database constraint and three recovery tests. Read the same manuscript in six book themes.">
+  <meta property="og:description" content="Turn code and requirements into architecture diagrams, technical guides and acceptance tests. See how four reviewers approach a missing refund.">
   <meta property="og:url" content="https://mdasif114.github.io/technical-documentation-skill/">
   <meta property="og:image" content="https://mdasif114.github.io/technical-documentation-skill/social-preview.jpg">
   <meta property="og:image:alt" content="Technical Documentation Skill. Markdown, Mermaid and PDF. An open book with a vermilion cover.">
@@ -23,15 +23,98 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap">
     <a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">Technical Documentation Skill</a>
-    <nav aria-label="Main"><a href="#example">Example</a><a href="#install">Install</a><a href="https://github.com/mdasif114/technical-documentation-skill">GitHub <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main"><a href="#capabilities">Examples</a><a href="#install">Install</a><a href="https://github.com/mdasif114/technical-documentation-skill">GitHub <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main">
-    <section class="wrap hero" aria-labelledby="book-title">
+    <section class="wrap hero" aria-labelledby="purpose">
       <div class="intro">
         <p class="label">Open source &nbsp; / &nbsp; Codex &nbsp; / &nbsp; MIT</p>
-        <h1 id="book-title">Technical<br>Documentation<br><em>Skill</em></h1>
-        <p class="lead">Trace one request through a system. Turn the evidence into clear prose, editable Mermaid diagrams and a book you can read offline.</p>
-        <div class="actions"><a class="cta" href="#install">Install the skill <span aria-hidden="true">↓</span></a><a class="under" href="sample.md">View Markdown</a></div>
+        <h1 id="purpose">Document how<br>your system<br><em>really works.</em></h1>
+        <p class="lead">Start with code, requirements or a design idea. Use Codex to write a technical guide, draw the architecture or review an existing design against the evidence.</p>
+        <div class="actions"><a class="cta" href="#install">Install the skill ↓</a><a class="under" href="#capabilities">Try six examples</a></div>
+      </div>
+      <aside class="review">
+        <p class="label">One scenario &nbsp; / &nbsp; Four perspectives</p>
+        <h2>Would you retry a €42 refund?</h2>
+        <p>In this fictional shop, the connection drops before the payment provider replies.</p>
+        <dl>
+          <dt>Distinguished engineer</dt><dd>Can a second attempt pay twice? Test a lost reply after the provider has issued the refund.</dd>
+          <dt>Software architect</dt><dd>The shop owns the request. The provider holds the evidence that money moved.</dd>
+          <dt>Business analyst</dt><dd>If the outcome is unclear, hold the request for review. The customer should see a pending status.</dd>
+          <dt>Technical writer</dt><dd>Give support a clear reply. “We’re checking your refund. No further action is needed.”</dd>
+        </dl>
+        <a class="under" href="#example">See the decision flow ↓</a>
+      </aside>
+    </section>
+    <section class="wrap capabilities" id="capabilities">
+      <p class="label">Six ways to use the skill</p>
+      <h2>What do you need <em>to explain?</em></h2>
+      <p>Open a task for a sample prompt and a worked example. Adapt the prompt to your project.</p>
+      <details>
+        <summary><span class="label">01</span><strong>Understand</strong><span>Can a customer cancel an order while packing starts?</span></summary>
+        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy understand prompt">Copy</button></div>
+          <p>Use $technical-documentation-skill to trace cancellation and packing through the order service. Cite the exact condition that lets one operation win. Flag any missing evidence.</p></div>
+          <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/microservices.md">See the conditional write →</a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="label">02</span><strong>Design</strong><span>How much capacity survives a zone outage?</span></summary>
+        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy design prompt">Copy</button></div>
+          <p>Use $technical-documentation-skill to draft a high level design for a report service with two worker pools. Estimate the backlog if one zone fails. State the assumptions and compare two sizing options.</p></div>
+          <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/cloud-recovery.md">Compare deployment options →</a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="label">03</span><strong>Visualise</strong><span>What happens when a refund reply goes missing?</span></summary>
+        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy visualise prompt">Copy</button></div>
+          <p>Use $technical-documentation-skill to draw a C4 container view for the refund service and an editable Mermaid sequence diagram for the lost reply. Mark each durable write and who owns recovery.</p></div>
+          <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/event-driven.md">Follow the Kafka sequence →</a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="label">04</span><strong>Write</strong><span>Which invoices need a human decision?</span></summary>
+        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy write prompt">Copy</button></div>
+          <p>Use $technical-documentation-skill to write business requirements for invoice intake. Define the rule for possible duplicates, name the reviewer and give an acceptance test for each outcome.</p></div>
+          <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/invoice-automation.md">Read the acceptance tests →</a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="label">05</span><strong>Review</strong><span>Can an AI agent change a delivery address?</span></summary>
+        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy review prompt">Copy</button></div>
+          <p>Use $technical-documentation-skill to review an address change workflow from engineering, architecture, business analysis and technical writing perspectives. Check what happens if packing starts after confirmation. Give evidence and one test per finding.</p></div>
+          <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/agentic-ai.md">Inspect the permission checks →</a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="label">06</span><strong>Publish</strong><span>How would the same guide look in print?</span></summary>
+        <div class="task"><div class="snippet"><div><h3 class="label">Try in Codex</h3><button hidden class="copy" type="button" aria-label="Copy publish prompt">Copy</button></div>
+          <p>Use $technical-documentation-skill to write a short technical book about a lost refund receipt. Include a Mermaid decision flow and three recovery tests. Keep the Markdown and export a Coffee &amp; Pen PDF and offline HTML book.</p></div>
+          <a class="under" href="#publish">Compare six editions →</a>
+        </div>
+      </details>
+    </section>
+    <section id="example">
+      <div class="wrap spread">
+        <div>
+          <p class="label">Inside the book &nbsp; / &nbsp; Chapter 01</p>
+          <h2>The refund timed out.<br><em>Did it go through?</em></h2>
+          <p class="lead">A shop requests a €42 refund. The connection closes before the reply arrives. The provider may already have paid the customer.</p>
+          <p>In this fictional example, the worker checks the original operation before trying again. A database key can prevent a duplicate local record. Check the provider’s ledger to confirm whether the refund went through.</p>
+          <div class="actions"><a class="cta" href="samples/coffee-and-pen.pdf#page=3" id="show">See the decision flow <span aria-hidden="true">↗</span></a>
+          <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/event-driven.md">Kafka sequence</a></div>
+        </div>
+        <figure>
+          <a id="inside" href="samples/coffee-and-pen.pdf#page=3"><img id="diagram" src="pages/coffee-and-pen-3.jpg" width="900" height="1273" alt="The recovery flow confirms the refund with a receipt or a paid provider record. Unclear outcomes go to review." loading="lazy"></a>
+          <figcaption>Page 3 &nbsp; / &nbsp; <span id="edition">Coffee &amp; Pen</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap hero" id="publish" aria-labelledby="book-title">
+      <div class="intro">
+        <p class="label">Publishing &nbsp; / &nbsp; PDF and offline HTML</p>
+        <h2 id="book-title">One manuscript.<br><em>Six editions.</em></h2>
+        <p class="lead">Flip through <cite>The missing receipt</cite>. Switch themes on page 3 to compare the decision flow, or turn to page 4 for the SQL and recovery tests.</p>
+        <a class="under" href="sample.md">View the Markdown source</a>
         <div class="theme">
           <h2 class="label">Choose a book theme</h2>
           <div class="choices" aria-label="Sample editions">
@@ -59,22 +142,6 @@
           </div>
           <a class="under" id="read" href="samples/coffee-and-pen.pdf">Read PDF <span aria-hidden="true">↗</span></a>
         </div>
-      </div>
-    </section>
-    <section id="example">
-      <div class="wrap spread">
-        <div>
-          <p class="label">Inside the book &nbsp; / &nbsp; Chapter 01</p>
-          <h2>The refund timed out.<br><em>Did it go through?</em></h2>
-          <p class="lead">A shop requests a €42 refund. The connection closes before the reply arrives. The provider may already have paid the customer.</p>
-          <p>In this fictional example, the worker checks the original operation before trying again. A database key can prevent a duplicate local record. Only the provider can confirm what happened to the money.</p>
-          <div class="actions"><a class="cta" href="samples/coffee-and-pen.pdf#page=3" id="show">See the decision flow <span aria-hidden="true">↗</span></a>
-          <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/event-driven.md">Kafka sequence</a></div>
-        </div>
-        <figure>
-          <a id="inside" href="samples/coffee-and-pen.pdf#page=3"><img id="diagram" src="pages/coffee-and-pen-3.jpg" width="900" height="1273" alt="The recovery flow confirms the refund with a receipt or a paid provider record. Unclear outcomes go to review." loading="lazy"></a>
-          <figcaption>Page 3 &nbsp; / &nbsp; <span id="edition">Coffee &amp; Pen</span></figcaption>
-        </figure>
       </div>
     </section>
     <section class="wrap setup" id="install">

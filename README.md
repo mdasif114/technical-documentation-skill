@@ -1,8 +1,10 @@
 # Technical Documentation Skill
 
-Write or review technical documentation with **C4 architecture views, editable Mermaid diagrams and acceptance tests**. Follow a request from business rule to observable outcome. Show what the evidence supports and flag what still needs checking.
+**Turn code, requirements or a design idea into technical documentation your team can use.** This Codex skill helps you explain an existing system, design a change or review a draft. It separates what the code proves from assumptions that still need a decision.
 
-[Explore the live book gallery](https://mdasif114.github.io/technical-documentation-skill/) · [View on skills.sh](https://www.skills.sh/mdasif114/technical-documentation-skill/technical-documentation-skill) · [Skill instructions](SKILL.md) · [Diagram guide](references/views.md) · [Document formats](references/document-selection.md) · [MIT licence](LICENSE)
+Bring four perspectives to the same question. A **distinguished engineer** checks failure cases, a **software architect** maps ownership, a **business analyst** defines the expected outcome and a **technical writer** explains what the reader should do next.
+
+[Try the interactive examples](https://mdasif114.github.io/technical-documentation-skill/) · [View on skills.sh](https://www.skills.sh/mdasif114/technical-documentation-skill/technical-documentation-skill) · [Skill instructions](SKILL.md) · [Diagram guide](references/views.md) · [Document formats](references/document-selection.md) · [MIT licence](LICENSE)
 
 ## Quick start
 
@@ -17,6 +19,71 @@ This installs the public skill in `.agents/skills/technical-documentation-skill`
 Open a fresh Codex session and try this prompt.
 
 > Use $technical-documentation-skill to trace a request from API entry to storage. Draw a Mermaid sequence diagram, cite the code that confirms each step and explain what happens if the reply is lost.
+
+## What you can ask for
+
+| Task | Example deliverable |
+| --- | --- |
+| Understand | Trace one request through handlers, schemas and storage. Cite the code behind each step. |
+| Design | Draft a [high level design](assets/templates/hld.md), [low level design](assets/templates/lld.md) or [architecture decision record](assets/templates/adr.md). |
+| Visualise | Show system boundaries with a C4 view or explain timing with an [editable Mermaid sequence diagram](references/views.md). |
+| Write | Turn business rules into [requirements](assets/templates/brd.md) and acceptance tests, or write an API guide, tutorial or technical article. |
+| Review | Find missing requirements, contradictory diagrams and untested assumptions in an [existing design](#ask-for-a-review). |
+| Publish | Keep the Markdown source and optionally export a [PDF or offline HTML book](#six-book-themes). |
+
+## Explore the examples
+
+All five examples are fictional. They illustrate documentation and tests, with no claims of measured production results.
+
+| Question | Worked example | View |
+| --- | --- | --- |
+| Can an order be cancelled after packing starts? | [Microservices](examples/microservices.md) | C4 container and concurrent writes |
+| What if a refund succeeds but the reply is lost? | [Kafka events](examples/event-driven.md) | Sequence and reconciliation |
+| Can a support agent change an address? | [AI agents and MCP](examples/agentic-ai.md) | Tool permissions and approval |
+| Which invoices need a human decision? | [Business automation](examples/invoice-automation.md) | Workflow and acceptance tests |
+| Can a report service survive a zone outage? | [Cloud recovery](examples/cloud-recovery.md) | Deployment and capacity calculation |
+
+## Ask for a review
+
+> Use $technical-documentation-skill to review this design as a distinguished engineer, software architect, business analyst and technical writer. Prioritise findings by user impact. Show evidence, a correction and a test for each material finding.
+
+| Perspective | What to check |
+| --- | --- |
+| [Engineering](references/engineering-review.md) | Correctness, concurrency, retries, load and recovery |
+| [Architecture](references/software-architecture.md) | Ownership, boundaries, constraints and alternatives |
+| [Business analysis](references/business-analysis.md) | Outcomes, policy conflicts, roles and acceptance criteria |
+| [Technical writing](references/technical-writing.md) | Audience, sequence, terminology and practical next steps |
+
+For a shorter request, ask for a single figure or one paragraph. For a larger document, choose a [high level design](assets/templates/hld.md), [low level design](assets/templates/lld.md), [decision record](assets/templates/adr.md), [business requirements document](assets/templates/brd.md), [tutorial](assets/templates/tutorial.md) or [article](assets/templates/technical-article.md).
+
+The agent writes Markdown by default. Book exports use the optional local renderer. Slide exports require suitable tools in the host environment. See [visual design and export guidance](references/visual-design.md).
+
+## Example · Does 202 mean the report is ready?
+
+In this fictional service, the portal receives a job ID after the database commits. The worker may still be offline.
+
+```mermaid
+sequenceDiagram
+    participant P as Portal
+    participant A as Jobs API
+    participant D as Jobs
+    participant W as Report worker
+    P->>A: Request export
+    A->>D: Insert pending job
+    alt Commit succeeds
+        D-->>A: Job ID
+        A-->>P: 202 Accepted with job ID and status URL
+        W->>D: Claim pending job
+        D-->>W: Job details
+        W->>W: Generate report
+        W->>D: Record outcome
+    else Insert rejected
+        D-->>A: Store unavailable
+        A-->>P: 503 Service Unavailable
+    end
+```
+
+This is one possible schedule. The worker can claim the job before the portal receives the response. If the reply is lost, the portal may never receive the status URL. Check whether repeating the request recovers the original job before recommending a retry.
 
 ## Six book themes
 
@@ -69,33 +136,6 @@ To choose a font in a prompt, ask for a theme and reading font together.
 
 JetBrains Mono keeps code aligned. Inter handles tables, captions, running headers, page numbers and Mermaid labels. The HTML embeds local font data and licence notices. The PDF embeds the faces it uses. The supplied fonts cover Latin text. Review other scripts and uncommon symbols on the intended readers' devices.
 
-## Example · Does 202 mean the report is ready?
-
-In this fictional service, the portal receives a job ID after the database commits. The worker may still be offline.
-
-```mermaid
-sequenceDiagram
-    participant P as Portal
-    participant A as Jobs API
-    participant D as Jobs
-    participant W as Report worker
-    P->>A: Request export
-    A->>D: Insert pending job
-    alt Commit succeeds
-        D-->>A: Job ID
-        A-->>P: 202 Accepted with job ID and status URL
-        W->>D: Claim pending job
-        D-->>W: Job details
-        W->>W: Generate report
-        W->>D: Record outcome
-    else Insert rejected
-        D-->>A: Store unavailable
-        A-->>P: 503 Service Unavailable
-    end
-```
-
-This is one possible schedule. The worker can claim the job before the portal receives the response. If the reply is lost, the portal may never receive the status URL. Check whether repeating the request recovers the original job before recommending a retry.
-
 ## Try it in Codex
 
 ### Optional installation across projects
@@ -133,33 +173,6 @@ Choose this option if the skill should travel with the project. From the project
 For manual installation, copy [SKILL.md](SKILL.md), [agents](agents/), [references](references/), [assets](assets/), [scripts](scripts/) and [LICENSE](LICENSE) into the same named directory. For a shared update, review the differences and replace these files together. Keep local edits separately.
 
 **Upgrading from Version 1.** The previous invocation was `$technical-content-architect`. Install the new version in the matching `technical-documentation-skill` directory. Check for local edits before retiring the old directory. If Git tracks the old directory as a submodule, review that project's submodule configuration before changing it.
-
-## Explore the examples
-
-All five examples are fictional. They illustrate documentation and tests, with no claims of measured production results.
-
-| Question | Worked example | View |
-| --- | --- | --- |
-| Can an order be cancelled after packing starts? | [Microservices](examples/microservices.md) | C4 container and concurrent writes |
-| What if a refund succeeds but the reply is lost? | [Kafka events](examples/event-driven.md) | Sequence and reconciliation |
-| Can a support agent change an address? | [AI agents and MCP](examples/agentic-ai.md) | Tool permissions and approval |
-| Which invoices need a human decision? | [Business automation](examples/invoice-automation.md) | Workflow and acceptance tests |
-| Can a report service survive a zone outage? | [Cloud recovery](examples/cloud-recovery.md) | Deployment and capacity calculation |
-
-## Ask for a review
-
-> Use $technical-documentation-skill to review this design as a distinguished engineer, software architect, business analyst and technical writer. Prioritise findings by user impact. Show evidence, a correction and a test for each material finding.
-
-| Perspective | What to check |
-| --- | --- |
-| [Engineering](references/engineering-review.md) | Correctness, concurrency, retries, load and recovery |
-| [Architecture](references/software-architecture.md) | Ownership, boundaries, constraints and alternatives |
-| [Business analysis](references/business-analysis.md) | Outcomes, policy conflicts, roles and acceptance criteria |
-| [Technical writing](references/technical-writing.md) | Audience, sequence, terminology and practical next steps |
-
-For a shorter request, ask for a single figure or one paragraph. For a larger document, choose a [high level design](assets/templates/hld.md), [low level design](assets/templates/lld.md), [decision record](assets/templates/adr.md), [business requirements document](assets/templates/brd.md), [tutorial](assets/templates/tutorial.md) or [article](assets/templates/technical-article.md).
-
-The agent writes Markdown by default. Book exports use the optional local renderer. Slide exports require suitable tools in the host environment. See [visual design and export guidance](references/visual-design.md).
 
 ## Check a contribution
 
