@@ -148,7 +148,7 @@ The core instructions use the open Agent Skills format. The host application con
 | OpenCode | `-a opencode` | `.agents/skills/` |
 | Windsurf | `-a windsurf` | `.windsurf/skills/` |
 
-Installation checked with [skills CLI](https://github.com/vercel-labs/skills) 1.11.0 using all seven targets in a temporary project. Some directories link to a shared copy. This verifies installation only. See the [execution results](references/compatibility-results.md) for a real OpenCode run and the authentication or environment blockers in other hosts. Model responses, automatic activation and export permissions vary by host. Use your agent’s skill picker if a plain request does not activate the skill. In Codex you can type `$technical-documentation-skill`. The [OpenAI interface metadata](agents/openai.yaml) is optional for other hosts.
+Installation verified with [skills CLI](https://github.com/vercel-labs/skills) 1.11.0 for all seven targets. Use your agent’s skill picker if a plain request does not activate the skill. In Codex you can type `$technical-documentation-skill`. Your agent provides the model, file access and execution permissions. The [OpenAI interface metadata](agents/openai.yaml) is optional for other hosts.
 
 ## Use in a chat
 
