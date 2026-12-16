@@ -3,7 +3,7 @@ const {marked} = require('marked');
 const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   .replaceAll('"','&quot;').replaceAll("'",'&#39;');
 
-function checkToken(token) {
+function checkToken(token, chapterCount) {
   // Marked accepts EOF as an implicit closing fence, which can hide later chapters.
   if (token.type==='code' && token.codeBlockStyle!=='indented') {
     const raw=token.raw.trimEnd();
@@ -19,14 +19,19 @@ function checkToken(token) {
   if (token.type==='image') {
     throw Error('Image files are unsupported. Replace the image with a description or a Mermaid diagram.');
   }
-  if (token.type==='link' && !/^(?:https?:\/\/|mailto:|#)/i.test(token.href)) {
+  if (token.type!=='link') return;
+  if (token.href.startsWith('#')) {
+    const target=/^#chapter-([1-9][0-9]*)$/.exec(token.href);
+    if (!target || Number(target[1])>chapterCount) {
+      throw Error('Unknown chapter link. Use #chapter-1 for the first chapter, #chapter-2 for the second and so on.');
+    }
+  } else if (!/^(?:https?:\/\/|mailto:)/i.test(token.href)) {
     throw Error('Unsupported link. Use a full HTTP or HTTPS address, a mailto link or a chapter anchor.');
   }
 }
 
 function manuscript(source) {
   const tokens = marked.lexer(source.replace(/^\uFEFF/,''));
-  marked.walkTokens(tokens,checkToken);
   const diagrams = [];
   const renderer = new marked.Renderer();
   renderer.html = ({text}) => escape(text);
@@ -53,7 +58,7 @@ function manuscript(source) {
       }
     }
     if (token.type === 'heading' && token.depth===1) {
-      if (doc.title || doc.chapters.length) throw Error('Use exactly one # book title, before all chapters.');
+      if (doc.title) throw Error('Use exactly one # book title, before all chapters.');
       doc.title = token.text;
     } else if (token.type === 'heading' && token.depth===2) {
       section = [];
@@ -66,19 +71,13 @@ function manuscript(source) {
   if (subtitle.length>1 || subtitle.some(t=>t.type!=='paragraph')) {
     throw Error('The cover accepts one optional subtitle paragraph. Move other content into a ## chapter.');
   }
-  marked.walkTokens(tokens,t=>{
-    if (t.type!=='link' || !t.href.startsWith('#')) return;
-    const target=/^#chapter-([1-9][0-9]*)$/.exec(t.href);
-    if (!target || Number(target[1])>doc.chapters.length) {
-      throw Error('Unknown chapter link. Use #chapter-1 for the first chapter, #chapter-2 for the second and so on.');
-    }
-  });
+  marked.walkTokens(tokens,t=>checkToken(t,doc.chapters.length));
   doc.intro = parse(doc.intro);
-  for (const chapter of doc.chapters) {
-    if (!chapter.tokens.some(t=>t.type!=='space')) throw Error('Empty chapter: '+chapter.title);
-    for(const t of chapter.tokens) if(t.type==='heading') t.depth--;
-    chapter.html = parse(chapter.tokens);
-  }
+  doc.chapters = doc.chapters.map(({title,tokens})=>{
+    if (!tokens.some(t=>t.type!=='space')) throw Error('Empty chapter: '+title);
+    for(const t of tokens) if(t.type==='heading') t.depth--;
+    return {title,html:parse(tokens)};
+  });
   return doc;
 }
 

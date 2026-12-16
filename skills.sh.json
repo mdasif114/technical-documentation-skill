@@ -3,7 +3,7 @@
   "groupings": [
     {
       "title": "Technical documentation",
-      "description": "Trace code, design systems, draw Mermaid and C4 diagrams, review requirements and publish technical guides.",
+      "description": "Teach through technical books and guides, trace code, design systems, draw Mermaid and C4 diagrams and review requirements.",
       "skills": ["technical-documentation-skill"]
     }
   ]

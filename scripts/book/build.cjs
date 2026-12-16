@@ -77,7 +77,9 @@ async function edition(browser,doc,id,folder) {
   await page.route('**/*', route=>route.abort());
   await page.setContent('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>');
   await page.addScriptTag({path:path.join(path.dirname(require.resolve('dompurify')),'purify.min.js')});
-  await page.addScriptTag({path:path.join(path.dirname(require.resolve('mermaid')),'mermaid.min.js')});
+  if (doc.diagrams.length) {
+    await page.addScriptTag({path:path.join(path.dirname(require.resolve('mermaid')),'mermaid.min.js')});
+  }
   await page.evaluate(async ({layout,theme,id,title,diagrams,fontNames,label,licenses})=>{
     document.title=title;
     const notices=document.createElement('template');
@@ -104,7 +106,7 @@ async function edition(browser,doc,id,folder) {
       }
     }
     const {paper,ink,tone,accent,muted}=theme;
-    mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',layout:'dagre',look:theme.look,
+    if (diagrams.length) mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',layout:'dagre',look:theme.look,
       handDrawnSeed:17,htmlLabels:false,flowchart:{htmlLabels:false,curve:'linear',useMaxWidth:false},
       fontFamily:label,themeVariables:{background:paper,primaryColor:tone,primaryTextColor:ink,
         primaryBorderColor:accent,lineColor:accent,secondaryColor:tone,tertiaryColor:paper,

@@ -34,8 +34,8 @@ h2{font-size:clamp(36px,4.4vw,60px);line-height:1.05}
 .choices a:before{content:'';flex:none;width:13px;height:13px;border-radius:50%;background:var(--chip);box-shadow:0 0 0 1px #0002}
 .choices a:hover{border-color:var(--red)}
 .choices [aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:bold;background:#fff}
-.small,figcaption{font-size:13px;color:var(--muted)}
-.small{margin:.85rem 0 0}
+.small,figcaption{font-size:13px}
+.small{color:var(--muted);margin:.85rem 0 0}
 .viewer{background:#e8e1d3;position:relative;scroll-margin-top:12px;border-radius:5px;overflow:hidden}
 .stage{display:grid;place-items:center;padding:7% 0;background:linear-gradient(130deg,#f3ecde,#e5ddd0)}
 .sheet{width:72%;position:relative;box-shadow:0 1px 2px #19120745,3px 4px 0 #f4eddd,4px 5px 0 #a59c8d,8px 13px 15px -4px #251d1138,16px 27px 38px -13px #22160447}
@@ -46,9 +46,8 @@ h2{font-size:clamp(36px,4.4vw,60px);line-height:1.05}
 .controls button:hover{color:white;background:var(--ink)}
 #example{background:var(--ink);color:var(--paper)}
 .spread{padding-top:6rem;padding-bottom:6rem}
-.spread .label,.spread h2 em,.spread .under:hover{color:#ff9870}
-.spread .lead,.spread p:not(.label),figcaption{color:#e0e5eb}
-.spread p:not(.label){max-width:50ch}
+.spread .label,.spread h2 em,.spread .under:hover,.review dt{color:#ff9870}
+.spread .lead,figcaption{color:#e0e5eb}
 .spread .cta{color:var(--ink);background:var(--paper)}
 .spread .cta:hover{background:#ff9870}
 .spread .actions{margin-top:2em}
@@ -93,32 +92,37 @@ footer span{margin-right:auto;font-weight:400}
   footer{gap:1.3em}
 }
 @media (max-width:390px){.brand{font-size:12px;max-width:132px}nav{gap:.6em}.actions{font-size:14px}.choices a{font-size:13px}}
-.review{background:var(--ink);color:var(--paper);border-radius:5px;padding:clamp(23px,3vw,44px);font-size:16px;line-height:1.45}
-.review h2{font-size:clamp(28px,2.4vw,36px);letter-spacing:-.04em}
-.review .label,.review a,.review dt{color:#ff9870}
-.review dl{margin:1.5em 0}
+.lesson{background:var(--ink);color:var(--paper);border-radius:5px;padding:clamp(23px,3vw,44px);line-height:1.45}
+.lesson h2{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.04em}
+.lesson .label,.lesson a,.lesson summary{color:#ff9870}
+.lesson a:hover,.lesson summary:hover{color:white}
+.lesson table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lesson th,.lesson td{padding:.5em 0;border-bottom:1px solid #ffffff36}
+.lesson td{font-family:var(--mono)}
+.lesson details{margin:1.2em 0 1.6em}
+.lesson summary{cursor:pointer;font-weight:600}
+.review dl{margin:1.5em 0;font-size:16px;line-height:1.45}
 .review dt{border-top:1px solid #ffffff36;padding-top:.7em;font-weight:600}
 .review dd{margin:.22em 0 .76em;color:#e0e5eb}
-.review a:hover{color:white}
 .capabilities,.setup{border-top:1px solid var(--line)}
 .capabilities{padding:4rem 0 5rem}
 .capabilities>p:not(.label){color:var(--muted);margin:1em 0 2em}
 .capabilities details{border-top:1px solid var(--line)}
 .capabilities details:last-child{border-bottom:1px solid var(--line)}
 .capabilities summary{cursor:pointer;display:grid;grid-template-columns:3rem 22% 1fr 2rem;align-items:center;padding:1.1rem 0;list-style:none;gap:.45rem}
-summary::-webkit-details-marker{display:none}
-summary strong{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.04em}
-summary .label{margin:0}
-summary::after{content:'+';font-size:26px;justify-self:end}
-details[open] summary::after{content:'−'}
-summary:hover,details[open] strong{color:var(--red)}
+.capabilities summary::-webkit-details-marker{display:none}
+.capabilities summary strong{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.04em}
+.capabilities summary .label{margin:0}
+.capabilities summary::after{content:'+';font-size:26px;justify-self:end}
+.capabilities details[open] summary::after{content:'−'}
+.capabilities summary:hover,.capabilities details[open] strong{color:var(--red)}
 .task{padding:0 0 2rem 3.45rem;max-width:820px}
 .task .snippet{background:#f1ebde;padding:1.4rem;margin-bottom:1rem;border:0}
 @media(max-width:800px){
  .capabilities{padding:2.6rem 0}
  .capabilities summary{grid-template-columns:2rem 1fr 1.3rem}
- summary span:last-child{grid-column:2/4;font-size:16px}
- summary::after{grid-column:3;grid-row:1}
+ .capabilities summary span:last-child{grid-column:2/4;font-size:16px}
+ .capabilities summary::after{grid-column:3;grid-row:1}
  .task{padding-left:0}
- .review .label{font-size:11px;letter-spacing:.04em}
+ .lesson .label{font-size:11px;letter-spacing:.04em}
 }

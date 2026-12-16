@@ -1,4 +1,4 @@
-"""Integration check for the six sample editions. Requires Poppler."""
+"""Check the six sample editions and the SQL book. Requires Poppler."""
 import json
 from pathlib import Path
 import subprocess
@@ -39,3 +39,17 @@ for theme in themes:
     assert [page.split() for page in pages] == [page.split() for page in published], (
         theme, "Refresh the sample PDF with --all and the documented author")
     subprocess.run(["pdftoppm","-scale-to","820","-png",str(pdf),str(out/theme)],check=True)
+
+
+if reading == "inter":
+    # The longer lesson has code and tables but no Mermaid figures.
+    cinema = out / "cinema"
+    source = root / "assets/book/cinema.md"
+    subprocess.run(["node", str(root / "scripts/book/build.cjs"), str(source),
+                    "--theme", "minimalist", "--out", str(cinema)], check=True)
+    pages = pages_of(cinema / "minimalist.pdf")
+    chapters = [line[3:] for line in source.read_text().splitlines() if line.startswith("## ")]
+    starts = [" ".join(page.split()) for page in pages[2:]]
+    for i, title in enumerate(chapters, 1):
+        assert any(f"Chapter {i:02} {title}".lower() in page.lower() for page in starts), title
+    print("Cinema book:", len(pages), "pages,", len(chapters), "chapters")
