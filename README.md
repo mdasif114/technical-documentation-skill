@@ -205,6 +205,8 @@ To update, compare the new version with the existing folder and preserve local e
 
 ## Check a contribution
 
+For a pull request that changes the gallery, open **Checks** and select **Check website and save screenshots**. Open the workflow run summary and download `gallery-proofs` under **Artifacts** within seven days. It contains the full page and the expanded lesson at widths of 320, 390, 820 and 1280 pixels. Only a push to `main` or a manual run on `main` can publish the gallery.
+
 From a full repository clone, use Python 3.9 or later with PyYAML. These tools are for maintainers. Reading the skill requires no scripts.
 
 ```sh

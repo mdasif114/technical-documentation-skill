@@ -21,12 +21,21 @@ async function check(){
     assert.equal(await page.locator('#install a[href$="#use-in-a-chat"]').count(),1);
     for(const width of [1280,820,390,320]){
       await page.setViewportSize({width,height:900});
+      // The theme switch can change the lazy image below the fold.
+      await page.locator('#diagram').scrollIntoViewIfNeeded();
+      await page.evaluate(async()=>{
+        await document.fonts.ready;
+        await Promise.all([...document.images].map(img=>img.decode()));
+        window.scrollTo(0,0);
+      });
+      await page.screenshot({path:'proofs/site-'+width+'.png',fullPage:true});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Page overflow at '+width);
       const lesson=page.locator('.lesson details');
       const answer=lesson.locator('p');
       assert.equal(await answer.isVisible(),false);
       await lesson.locator('summary').click();
       assert.ok(await answer.isVisible());
+      await page.locator('.lesson').screenshot({path:'proofs/answer-'+width+'.png'});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Open lesson overflow at '+width);
       await lesson.locator('summary').click();
       for(const task of tasks){
@@ -51,8 +60,6 @@ async function check(){
         }
       }
       await themes[0].click();
-      await page.evaluate(()=>scrollTo(0,0));
-      if(width===390 || width===1280) await page.screenshot({path:'proofs/site-'+width+'.png',fullPage:true});
     }
     assert.deepEqual(errors,[]);
     console.log('Six themes and four pages each verified at four viewport widths.');
