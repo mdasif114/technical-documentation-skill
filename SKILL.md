@@ -1,11 +1,11 @@
 ---
 name: technical-documentation-skill
-description: Explain code and requirements, design software systems, and write or review technical documentation. Use for architecture decisions, API guides, business rules, acceptance criteria, editable Mermaid diagrams, C4 views, and technical books with optional PDF or offline HTML export.
+description: Explain code and requirements, design software systems, and write or review technical documentation. Use for architecture decisions, API guides, business rules, acceptance criteria, editable Mermaid diagrams, C4 views, tutorials and technical books that teach through worked examples. Optionally export books to PDF or offline HTML.
 ---
 
 # Technical Documentation Skill
 
-Start with the reader's decision or task. Deliver the requested document, diagram or review directly. A short answer can stay short. Use a single worked example from trigger to observable outcome when teaching a system.
+Start with what the reader wants to understand, decide or do. Deliver the requested document, diagram or review directly. A short answer can stay short.
 
 ## Choose a path
 
@@ -18,7 +18,8 @@ Use only sources and tools available in this session. If a linked guide or repos
 * **Business analyst** · For actors, rules, scope and acceptance criteria read [business analysis](references/business-analysis.md).
 * **Technical writer** · For explanations, audience changes, tutorials and editing read [technical writing](references/technical-writing.md).
 * For agents, retrieval or tool execution add [AI architecture](references/ai-architecture.md). For sensitive data or privileged actions add [security and privacy](references/security-and-privacy.md).
-* For book writing, chapter planning, PDF or HTML editions, or a named theme, use [book themes and publishing](references/book-themes.md). Offer Coffee & Pen, Midnight, Minimalist, Enterprise, Blueprint and Academic when asked for options. Use Inter by default for book text, respect the requested reading font and check typography after layout. Use the local builder for requested exports when available. Without execution access, supply the Markdown manuscript and local build instructions. Claim an export only after checking the resulting file.
+* For technical books, chapters and extended teaching guides, use [writing a technical book](references/book-writing.md). Build from what the audience knows to something they can explain or do independently. Write the manuscript when asked for a book. Stop at an outline only when that is the requested deliverable or review point.
+* For themes, fonts, manuscript formatting or PDF and offline HTML exports, use [book design and publishing](references/book-themes.md). Use the local builder when available. Without execution access, supply the Markdown manuscript and local build instructions. Claim an export only after checking the resulting file.
 * For a full document or an ambiguous format, choose a structure from [document selection](references/document-selection.md). For visual requests read [diagram standards](references/views.md) and, for styled figures or exports, [visual design](references/visual-design.md).
 
 ## Establish what is known
@@ -39,7 +40,9 @@ Keep intent and implementation separate. If a requirement promises one refund bu
 
 ## Write or review
 
-For creation, explain why the operation matters, what changes, who owns the next step and how the reader knows it succeeded. Match each important relationship to its initiator, action, destination and evidence. At the most consequential failure, describe the user impact, recovery owner and visible sign of recovery where known.
+For teaching, open with a situation the reader recognises. Let a worked example reveal why a concept matters. Explain the mechanism, then change a detail so the reader can try the idea and check their reasoning. Bring in troubleshooting when it serves the lesson.
+
+For system behaviour, trace the operation from trigger to observable outcome. Match important relationships to their initiator, action, destination and evidence. For operational guidance, cover the most consequential failure, its user impact, recovery owner and visible sign of recovery where known.
 
 For review, lead with findings ordered by consequence. For each give location, evidence, trigger, impact, smallest useful correction and a verification step. Separate confirmed defects from risks and unanswered questions. If no defect is supported, report coverage and residual uncertainty. Do not edit the reviewed system unless requested.
 
@@ -47,4 +50,4 @@ Use Markdown with editable Mermaid by default. Give diagrams a scope, viewpoint 
 
 ## Verify the result
 
-Check names, edge directions, timing, outcomes and evidence across views. Walk through a success and a meaningful exception. For substantial deliverables use [quality review](references/quality-review.md). Inspect the requested output when possible. State what was actually checked and disclose unrendered figures, untested instructions and material gaps. Finish with the practical consequence or decision.
+Check names, relationships, outcomes and evidence across views. For teaching, work through the example at the reader's level and verify the answers. For operations, trace a success and a meaningful exception. For substantial deliverables use [quality review](references/quality-review.md). Inspect the requested output when possible. Keep verification notes and material gaps separate from the manuscript unless they affect the reader's conclusions.

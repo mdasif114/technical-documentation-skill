@@ -70,8 +70,6 @@ def validate(root, draw=False):
     for path in ["SKILL.md", "README.md", "LICENSE", "agents/openai.yaml",
                  "references/views.md", "references/quality-review.md"]:
         require((root / path).is_file(), f"Missing {path}")
-    for path in ("examples", "references", "assets/templates", "assets/book"):
-        require(any((root / path).glob("*.md")), f"No Markdown in {path}")
     skill = (root / "SKILL.md").read_text(encoding="utf-8")
     front = re.match(r"\A---\n(.+?)\n---\n", skill, re.S)
     require(front, "Missing YAML frontmatter")
@@ -87,7 +85,9 @@ def validate(root, draw=False):
     require(f"\n{command}\n" in readme, "Missing portable installation command")
     docs = [root / "README.md", root / "SKILL.md"]
     for folder in ("examples", "references", "assets/templates", "assets/book"):
-        docs.extend(sorted((root / folder).rglob("*.md")))
+        files = sorted((root / folder).rglob("*.md"))
+        require(any(f.parent == root / folder for f in files), f"No Markdown in {folder}")
+        docs.extend(files)
     count = 0
     for doc in docs:
         diagrams = list(parse_document(root, doc))

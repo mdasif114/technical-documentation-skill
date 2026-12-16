@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Technical Documentation Skill · Architecture, requirements and design reviews</title>
-  <meta name="description" content="Use an AI agent to document a codebase, design a system, draw editable Mermaid diagrams and review requirements from four perspectives. Explore six worked examples.">
+  <title>Technical Documentation Skill · Books, guides and system design</title>
+  <meta name="description" content="Write a technical book, document a codebase, draw editable Mermaid diagrams and review designs. Learn SQL joins through a cinema seating puzzle.">
   <link rel="canonical" href="https://mdasif114.github.io/technical-documentation-skill/">
   <meta name="theme-color" content="#fcf8ef">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Technical Documentation Skill">
-  <meta property="og:description" content="Turn code and requirements into architecture diagrams, technical guides and acceptance tests. See how four reviewers approach a missing refund.">
+  <meta property="og:description" content="Explore a short SQL book, compare six book themes and see how four reviewers approach a missing refund.">
   <meta property="og:url" content="https://mdasif114.github.io/technical-documentation-skill/">
   <meta property="og:image" content="https://mdasif114.github.io/technical-documentation-skill/social-preview.jpg">
   <meta property="og:image:alt" content="Technical Documentation Skill. Markdown, Mermaid and PDF. An open book with a vermilion cover.">
@@ -30,20 +30,23 @@
       <div class="intro">
         <p class="label">Open source &nbsp; / &nbsp; Agent Skills &nbsp; / &nbsp; MIT</p>
         <h1 id="purpose">Document how<br>your system<br><em>really works.</em></h1>
-        <p class="lead">Start with code, requirements or a design idea. Ask your AI agent to write a technical guide, draw the architecture or review an existing design against the evidence.</p>
+        <p class="lead">Ask your AI agent to explain a codebase, review a design or teach a subject in a technical book. Start with a question your readers care about.</p>
         <div class="actions"><a class="cta" href="#install">Install the skill ↓</a><a class="under" href="#capabilities">Try six examples</a></div>
       </div>
-      <aside class="review">
-        <p class="label">One scenario &nbsp; / &nbsp; Four perspectives</p>
-        <h2>Would you retry a €42 refund?</h2>
-        <p>In this fictional shop, the connection drops before the payment provider replies.</p>
-        <dl>
-          <dt>Software engineer</dt><dd>Can a second attempt pay twice? Test a lost reply after the provider has issued the refund.</dd>
-          <dt>Software architect</dt><dd>The shop owns the request. The provider holds the evidence that money moved.</dd>
-          <dt>Business analyst</dt><dd>If the outcome is unclear, hold the request for review. The customer should see a pending status.</dd>
-          <dt>Technical writer</dt><dd>Give support a clear reply. “We’re checking your refund. No further action is needed.”</dd>
-        </dl>
-        <a class="under" href="#example">See the decision flow ↓</a>
+      <aside class="lesson" aria-labelledby="cinema">
+        <p class="label">Inside a SQL book &nbsp; / &nbsp; Chapter 01</p>
+        <h2 id="cinema">Can we sit together?</h2>
+        <p>Two friends want seats together at the cinema. Both rows have three seats left. Which row would you offer them?</p>
+        <table aria-label="Available cinema seats">
+          <thead><tr><th scope="col">Row</th><th scope="col">Free seats</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td>1, 3, 5</td></tr>
+          <tr><th scope="row">B</th><td>3, 4, 5</td></tr></tbody>
+        </table>
+        <details>
+          <summary>Check your answer</summary>
+          <p>Row B has two pairs, 3 and 4 or 4 and 5. Both use seat 4, so only one couple can sit together. How would you teach a database to spot those pairs?</p>
+        </details>
+        <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/assets/book/cinema.md">Read all five chapters on GitHub ↗</a>
       </aside>
     </section>
     <section class="wrap capabilities" id="capabilities">
@@ -86,20 +89,25 @@
         </div>
       </details>
       <details>
-        <summary><span class="label">06</span><strong>Publish</strong><span>How would the same guide look in print?</span></summary>
+        <summary><span class="label">06</span><strong>Publish</strong><span>How can a seating chart teach SQL joins?</span></summary>
         <div class="task"><div class="snippet"><div><h3 class="label">Example prompt</h3><button hidden class="copy" type="button" aria-label="Copy publish prompt">Copy</button></div>
-          <p>Use the Technical Documentation Skill to write a short technical book about a lost refund receipt. Include a Mermaid decision flow and three recovery tests. Keep the Markdown and export a Coffee &amp; Pen PDF and offline HTML book.</p></div>
-          <a class="under" href="#publish">Compare six editions →</a>
+          <p>Use the Technical Documentation Skill to write a short book for readers who know SELECT. Teach SQL joins by helping two friends find adjacent cinema seats. Include runnable SQLite examples, a prediction and a worked exercise. Keep the Markdown and export a Minimalist PDF and offline HTML book.</p></div>
+          <a class="under" href="#cinema">Try the seating puzzle ↑</a> · <a class="under" href="#publish">Compare six themes ↓</a>
         </div>
       </details>
     </section>
     <section id="example">
       <div class="wrap spread">
-        <div>
-          <p class="label">Inside the book &nbsp; / &nbsp; Chapter 01</p>
+        <div class="review">
+          <p class="label">Design review &nbsp; / &nbsp; Four perspectives</p>
           <h2>The refund timed out.<br><em>Did it go through?</em></h2>
           <p class="lead">A shop requests a €42 refund. The connection closes before the reply arrives. The provider may already have paid the customer.</p>
-          <p>In this fictional example, the worker checks the original operation before trying again. A database key can prevent a duplicate local record. Check the provider’s ledger to confirm whether the refund went through.</p>
+          <dl>
+            <dt>Software engineer</dt><dd>Can a second attempt pay twice? Test a lost reply after the provider has issued the refund.</dd>
+            <dt>Software architect</dt><dd>The shop owns the request. The provider holds the evidence that money moved.</dd>
+            <dt>Business analyst</dt><dd>If the outcome is unclear, hold the request for review. The customer should see a pending status.</dd>
+            <dt>Technical writer</dt><dd>Give support a clear reply. “We’re checking your refund. No further action is needed.”</dd>
+          </dl>
           <div class="actions"><a class="cta" href="samples/coffee-and-pen.pdf#page=3" id="show">See the decision flow <span aria-hidden="true">↗</span></a>
           <a class="under" href="https://github.com/mdasif114/technical-documentation-skill/blob/main/examples/event-driven.md">Kafka sequence</a></div>
         </div>

@@ -22,6 +22,13 @@ async function check(){
     for(const width of [1280,820,390,320]){
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Page overflow at '+width);
+      const lesson=page.locator('.lesson details');
+      const answer=lesson.locator('p');
+      assert.equal(await answer.isVisible(),false);
+      await lesson.locator('summary').click();
+      assert.ok(await answer.isVisible());
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Open lesson overflow at '+width);
+      await lesson.locator('summary').click();
       for(const task of tasks){
         const summary=task.locator('summary');
         await summary.click();

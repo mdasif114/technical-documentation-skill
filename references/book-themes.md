@@ -1,6 +1,6 @@
 # Book design and publishing
 
-For a book request identify the reader, promise, prerequisites, scope and output. Plan a chapter sequence where each chapter resolves a question needed for the next. Track recurring terms, sample IDs, diagram labels and open assumptions across chapters. Use a single running example when possible. For long books check continuity and validate each chapter before compiling the whole manuscript.
+For planning and drafting chapters use [writing a technical book](book-writing.md). For an existing manuscript, preserve its voice and content when preparing editions.
 
 Choose the requested style. Recognise "Coffee & Pen", "Coffee and Pen" and "coffee-with-pen" as coffee-and-pen. If unspecified use Minimalist for general reading. Prefer a light theme for physical printing unless the reader asks for a dark one. Keep the chosen theme throughout the document.
 
